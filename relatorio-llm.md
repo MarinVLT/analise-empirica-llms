@@ -18,8 +18,39 @@ Substituam os campos entre colchetes. Preservem os títulos, os nomes dos perfis
 - Ordem, tentativas e metadados: [log da API](evidencias/eventos.jsonl)
 - Comando utilizado: `python3 scripts/gerar_testes_llm.py gerar`
 - Instruções de acesso, validação e reprodução: [guia do projeto](docs/consulta-llm.md)
-- Incidentes e desvios observados: nenhum até o momento. O piloto de acesso foi executado em 24/11/2026 com `python scripts/gerar_testes_llm.py piloto --saida evidencias-piloto` e retornou `piloto: ok` (HTTP 200, modelo retornado `openai/gpt-oss-120b`); a evidência está em [evidencias-piloto](evidencias-piloto/eventos.jsonl). Os cabeçalhos do piloto indicaram limite de 8.000 tokens por minuto na conta; o teto de 4.096 tokens de conclusão definido no script não foi alterado nessa ocasião.
+- Incidentes e desvios observados: recusas da API por limite de tokens por minuto durante as consultas oficiais e alteração do teto de tokens de conclusão, ambos descritos abaixo. O piloto de acesso foi executado em 24/11/2026 com `python scripts/gerar_testes_llm.py piloto --saida evidencias-piloto` e retornou `piloto: ok` (HTTP 200, modelo retornado `openai/gpt-oss-120b`); a evidência está em [evidencias-piloto](evidencias-piloto/eventos.jsonl). Os cabeçalhos do piloto indicaram limite de 8.000 tokens por minuto na conta; o teto de 4.096 tokens de conclusão definido no script não foi alterado nessa ocasião.
 - **Desvio do protocolo: teto de tokens de conclusão.** Em 01/12/2026, antes do congelamento do plano, o grupo alterou `max_completion_tokens` de 4.096 para 8.192 em `scripts/gerar_testes_llm.py` (linha 27). Os demais parâmetros (modelo, temperatura 0, esforço de raciocínio baixo, sem streaming) não foram alterados, e o mesmo teto vale para as 12 condições. Motivo: uma consulta de teste não oficial com o prompt `aluguel-completa` (5.863 tokens de entrada) terminou com `finish_reason = length` ao atingir 4.096 tokens de saída, devolvendo uma suíte cortada no meio de um método e que não compilaria. Como a truncagem tende a afetar mais as condições com mais material, ela poderia distorcer a comparação entre condições, em especial Completa − Sem análise. Repetida com o teto de 8.192, a mesma consulta terminou com `finish_reason = stop` e 3.600 tokens de saída. As duas consultas de teste ficaram fora das evidências oficiais (`target/teste-cota/` e `target/teste-cota-8192/`, não versionados). O hash do script com o novo teto consta do manifesto do plano congelado. Como o enunciado indica que ajustes de parâmetros cabem ao docente, a alteração foi comunicada a ele antes das consultas oficiais, e ele a autorizou com a condição de que fosse registrada neste relatório. O guia `docs/consulta-llm.md` foi mantido como recebido e ainda menciona 4.096.
+- **Incidentes nas consultas oficiais.** A geração oficial (`python3 scripts/gerar_testes_llm.py gerar`) foi iniciada em 01/12/2026 às 22:28 UTC e retomada com o mesmo comando após cada interrupção, conforme o guia; as tentativas com falha foram preservadas em `evidencias/<perfil>/tentativas/` e no [log da API](evidencias/eventos.jsonl). A API recusou algumas requisições pelo limite de 8.000 tokens por minuto da conta Free. O erro HTTP 413 (*Request too large*) indica que a estimativa da própria API para a requisição, que considera o teto de conclusão, superou o limite, independentemente da cota já usada; o HTTP 429 indica cota do minuto esgotada. A estimativa informada pela API variou entre tentativas do mesmo prompt, e perfis recusados foram aceitos em nova tentativa.
+
+| Perfil | Tentativa | Horário (UTC) | HTTP | Mensagem resumida da API | Situação |
+|---|---|---|---|---|---|
+| aluguel-sem-especificacao | 001 | 22:29 | 413 | Request too large: limite 8.000, solicitado 9.022 | Aceito na tentativa 002 |
+| poquer-completa | 001 | 22:34 | 429 | Rate limit reached: limite 8.000, usado 1.589, solicitado 7.852 | Aceito na tentativa 004 |
+| poquer-completa | 002 | 22:35 | 413 | Request too large: limite 8.000, solicitado 9.021 | Aceito na tentativa 004 |
+| poquer-completa | 003 | 22:35 | 413 | Request too large: limite 8.000, solicitado 9.021 | Aceito na tentativa 004 |
+| poquer-sem-especificacao | 001 | 22:37 | 413 | Request too large: limite 8.000, solicitado 8.673 | Aceito na tentativa 005 |
+| poquer-sem-especificacao | 002 | 22:39 | 413 | Request too large: limite 8.000, solicitado 8.673 | Aceito na tentativa 005 |
+| poquer-sem-especificacao | 003 | 22:41 | 413 | Request too large: limite 8.000, solicitado 8.046 | Aceito na tentativa 005 |
+| poquer-sem-especificacao | 004 | 22:42 | 413 | Request too large: limite 8.000, solicitado 8.046 | Aceito na tentativa 005 |
+
+Às 22:47 UTC, poquer-sem-especificacao foi aceito na tentativa 005, e os perfis restantes foram consultados sem novas recusas; a última retomada, às 22:52 UTC, não encontrou perfis pendentes. Não foi necessário trocar a chave de API nem a conta da Groq. Os 12 perfis terminaram com HTTP 200 e `finish_reason = stop`, sem truncagem:
+
+| Perfil | Tentativa aceita | Tokens de entrada | Tokens de saída | Métodos `@Test` na resposta |
+|---|---|---|---|---|
+| aluguel-completa | 001 | 5.979 | 3.486 | 31 |
+| aluguel-sem-codigo | 001 | 4.659 | 3.624 | 27 |
+| aluguel-sem-especificacao | 002 | 5.536 | 3.986 | 26 |
+| aluguel-sem-analise | 001 | 2.086 | 2.817 | 25 |
+| poquer-completa | 004 | 5.035 | 3.359 | 22 |
+| poquer-sem-codigo | 001 | 4.035 | 3.212 | 21 |
+| poquer-sem-especificacao | 005 | 4.687 | 2.515 | 20 |
+| poquer-sem-analise | 001 | 1.652 | 2.205 | 15 |
+| academico-completa | 001 | 4.010 | 2.085 | 16 |
+| academico-sem-codigo | 001 | 3.482 | 2.393 | 18 |
+| academico-sem-especificacao | 001 | 3.676 | 2.639 | 18 |
+| academico-sem-analise | 001 | 1.110 | 1.686 | 10 |
+
+A contagem de `@Test` refere-se à resposta bruta, antes de qualquer ajuste. As tentativas recusadas não geraram suítes e permanecem apenas como registro.
 
 ## Análises anteriores às consultas
 
@@ -165,6 +196,8 @@ Em 24/11/2026, o docente autorizou o uso de IA em todas as etapas da atividade, 
 | 01/12/2026 | Alteração do teto de tokens | Decidiu aumentar o teto de tokens de conclusão e pediu o registro no relatório | Alterou `max_completion_tokens` de 4.096 para 8.192 em `scripts/gerar_testes_llm.py`, remontou o plano de teste e repetiu a consulta não oficial de `aluguel-completa` (HTTP 200, `finish_reason = stop`, 3.600 tokens de saída, 30 testes). Registrou o desvio na seção de reprodução | `scripts/gerar_testes_llm.py`; `target/teste-cota-8192/` (não versionado) |
 | 01/12/2026 | Revisão final antes do congelamento | Revisou as análises e questionou uma frase ambígua ("incluindo 74 e 75") | Revisou criticamente as três análises e, a pedido do grupo, reescreveu nove frases que citavam valores de fronteira sem indicar a grandeza ou o lado do limite: no acadêmico, as fronteiras de frequência, média, menor nota e arredondamento; no aluguel, as fronteiras de diárias, de excedente de km e de horas de atraso. Não houve mudança de critério | `analises/academico.md`, `analises/aluguel.md` |
 | 01/12/2026 | Congelamento do plano | Aprovou as análises e pediu o congelamento | Executou `python scripts/gerar_testes_llm.py preparar` e `verificar`, criando `plano-llm/` com os 12 prompts, a cópia das análises e o manifesto (parâmetros: `openai/gpt-oss-120b`, temperatura 0, `max_completion_tokens` 8.192, esforço de raciocínio baixo). O congelamento é o commit de `plano-llm/` feito pelo grupo | [manifesto](plano-llm/manifesto.json) |
+| 01/12/2026 | Registro dos incidentes da geração | Executou a geração oficial e as retomadas, e pediu o registro das falhas | Analisou `evidencias/eventos.jsonl` e as respostas brutas e registrou na seção de reprodução cada tentativa recusada (HTTP 413 e 429), com horário, mensagem resumida e situação | [log da API](evidencias/eventos.jsonl) |
+| 01/12/2026 | Conclusão da geração | Retomou a geração até concluir os 12 perfis | Conferiu `evidencias/resumo.json` e `eventos.jsonl`, atualizou a tabela de incidentes e registrou tokens, motivo de término e número de testes de cada resposta | [log da API](evidencias/eventos.jsonl) |
 
 ### Implicações para a interpretação dos resultados
 

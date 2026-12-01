@@ -14,22 +14,25 @@
 
 | Parâmetro ou regra | Classe de equivalência | Domínio ou condição |
 |---|---|---|
-| Nota | Inválida abaixo do domínio | Nota < 0,00 |
-| Nota | Inválida acima do domínio | Nota > 10,00 |
-| Nota | Inválida nula | Nota nula |
-| Frequência | Inválida abaixo do domínio | Frequência < 0% |
-| Frequência | Inválida acima do domínio | Frequência > 100% |
-| Frequência | Inválida nula | Frequência nula |
-| Frequência | Abaixo do mínimo | Frequência < 75%; situações possíveis: REMF, REPF |
-| Frequência | Mínimo atingido | Frequência >= 75%; situações possíveis: REC, APRN, APR, REP |
-| Média | Abaixo de 3 | Média < 3; situações possíveis: REMF, REP |
-| Média | De 3 até abaixo de 7 | Média >= 3 e média < 7; situações possíveis: REPF, REC |
-| Média | De 5 até abaixo de 7 | Média >= 5 e média < 7; situação possível: APRN |
-| Média | A partir de 7 | Média >= 7; situação possível: APR |
-| Notas das unidades | Todas as notas a partir de 3 | Todas as notas >= 3; situação possível: APRN |
-| Notas das unidades | Pelo menos uma nota abaixo de 3 | Pelo menos uma nota < 3; situação possível: REC |
+| Nota (cada uma: `nota1`, `nota2`, `nota3`) | Válida | Valor finito em [0, 10] |
+| Nota (cada uma) | Inválida: abaixo do domínio | Nota < 0 → `IllegalArgumentException` |
+| Nota (cada uma) | Inválida: acima do domínio | Nota > 10 → `IllegalArgumentException` |
+| Nota (cada uma) | Inválida: não finita | NaN, +infinito ou −infinito → `IllegalArgumentException` |
+| Nota (cada uma) | Inválida: nula | Nota nula → `NullPointerException` |
+| Frequência | Válida | Inteiro em [0, 100] |
+| Frequência | Inválida: abaixo do domínio | Frequência < 0 → `IllegalArgumentException` |
+| Frequência | Inválida: acima do domínio | Frequência > 100 → `IllegalArgumentException` |
+| Frequência | Inválida: nula | Frequência nula → `NullPointerException` |
+| Frequência válida | Abaixo do mínimo | [0, 75) |
+| Frequência válida | Mínimo atingido | [75, 100] |
+| Média arredondada | Abaixo de 3 | Média < 3 |
+| Média arredondada | De 3 até abaixo de 5 | 3 ≤ média < 5 |
+| Média arredondada | De 5 até abaixo de 7 | 5 ≤ média < 7 |
+| Média arredondada | A partir de 7 | Média ≥ 7 |
+| Notas arredondadas | Todas as notas a partir de 3 | As três notas arredondadas ≥ 3 |
+| Notas arredondadas | Pelo menos uma nota abaixo de 3 | Alguma nota arredondada < 3 |
 
-Critérios que definem a situação acadêmica: frequência, média e notas (as notas individuais influenciam apenas APRN e REC). Combinações que influenciam o resultado: frequência e média; frequência, notas e média.
+As classes inválidas valem para cada uma das quatro entradas, com um único argumento inválido por caso e os demais válidos; a especificação não define o resultado com mais de um argumento inválido. Critérios que definem a situação acadêmica: frequência, média e notas. As notas individuais só influenciam o resultado quando a frequência atinge o mínimo e a média está em [5, 7), separando APRN de REC.
 
 #### Valores-limite
 
@@ -37,11 +40,18 @@ Critérios que definem a situação acadêmica: frequência, média e notas (as 
 
 | Parâmetro ou regra | Valor-limite | Classes separadas e inclusão do limite |
 |---|---|---|
-| Frequência | 75% | Valor-limite de frequência tanto para aprovação quanto para reprovação. |
-| Média | 3 | Valor-limite de média. |
-| Média | 5 | Valor-limite de média. |
-| Média | 7 | Valor-limite de média. |
-| Notas e média (arredondamento) | Arredondamento `HALF_UP` para uma casa decimal | Cada nota é arredondada para uma casa decimal com `HALF_UP`, e a média aritmética das três notas também é arredondada para uma casa decimal com `HALF_UP`. As decisões usam os valores arredondados. Ou seja, notas um pouco abaixo do limite passam a ser o valor do limite, o que influencia no resultado final da situação acadêmica. |
+| Nota (domínio) | 0 | Abaixo de 0 é inválido; 0 é válido. |
+| Nota (domínio) | 10 | 10 é válido; acima de 10 é inválido. |
+| Frequência (domínio) | 0 | Abaixo de 0 é inválido; 0 é válido (abaixo do mínimo). |
+| Frequência (domínio) | 100 | 100 é válido (mínimo atingido); acima de 100 é inválido. |
+| Frequência | 75 | 74 está abaixo do mínimo; 75 pertence a mínimo atingido. |
+| Média arredondada | 3 | 2,9 pertence a média < 3; 3,0 pertence a [3, 5). |
+| Média arredondada | 5 | 4,9 pertence a [3, 5); 5,0 pertence a [5, 7). |
+| Média arredondada | 7 | 6,9 pertence a [5, 7); 7,0 pertence a média ≥ 7. |
+| Nota arredondada (condição das notas) | 3 | 2,9 não satisfaz "todas as notas ≥ 3"; 3,0 satisfaz. |
+| Arredondamento da nota (`HALF_UP`, uma casa) | Segunda casa decimal igual a 5 | Valores cuja segunda casa é 5 sobem (ex.: fronteira entre 2,94 → 2,9 e 2,95 → 3,0). Relevante em torno da nota 3 e dos extremos 0 e 10. |
+| Arredondamento da média (`HALF_UP`, uma casa) | Soma das notas arredondadas | A média é calculada sobre as notas já arredondadas. Como essas notas têm uma casa decimal, a média exata é a soma dividida por 3. A soma 8,8 leva a 2,93… → 2,9 e a soma 8,9 leva a 2,96… → 3,0; analogamente 14,8 → 4,9 e 14,9 → 5,0; 20,8 → 6,9 e 20,9 → 7,0. |
+| Ambiguidade: domínio × arredondamento | Notas logo fora de [0, 10] | A especificação não diz se o domínio é verificado antes ou depois do arredondamento: uma nota como 10,04 (que arredondaria para 10,0) ou −0,04 (que arredondaria para 0,0) pode ser inválida ou aceita. Também não trata a representação binária de `Float` em valores com segunda casa 5. |
 
 #### Tabela de decisão
 
@@ -49,17 +59,22 @@ Critérios que definem a situação acadêmica: frequência, média e notas (as 
 
 | Regra | Combinação de condições | Ação prevista na especificação |
 |---|---|---|
-| ACA-01 | Frequência < 75 e média < 3 | REMF |
-| ACA-02 | Frequência < 75 e média >= 3 e < 5 | REPF |
-| ACA-03 | Frequência < 75 e média >= 5 e < 7 | REPF |
-| ACA-04 | Frequência < 75 e média >= 7 | REPF |
-| ACA-05 | Frequência >= 75 e média < 3 | REP |
-| ACA-06 | Frequência >= 75 e média >= 3 e < 5 | REC |
-| ACA-07 | Frequência >= 75, média >= 5 e < 7 e pelo menos uma nota < 3 | REC |
-| ACA-08 | Frequência >= 75, média >= 5 e < 7 e todas as notas >= 3 | APRN |
-| ACA-09 | Frequência >= 75 e média >= 7 | APR |
+| ACA-01 | Frequência < 75; média < 3; notas: indiferente | REMF |
+| ACA-02 | Frequência < 75; 3 ≤ média < 5; notas: indiferente | REPF |
+| ACA-03 | Frequência < 75; 5 ≤ média < 7; notas: indiferente | REPF |
+| ACA-04 | Frequência < 75; média ≥ 7; notas: indiferente | REPF |
+| ACA-05 | Frequência ≥ 75; média < 3; notas: indiferente | REP |
+| ACA-06 | Frequência ≥ 75; 3 ≤ média < 5; notas: indiferente (inclusive todas ≥ 3) | REC |
+| ACA-07 | Frequência ≥ 75; 5 ≤ média < 7; pelo menos uma nota < 3 | REC |
+| ACA-08 | Frequência ≥ 75; 5 ≤ média < 7; todas as notas ≥ 3 | APRN |
+| ACA-09 | Frequência ≥ 75; média ≥ 7; notas: indiferente (inclusive com alguma nota < 3) | APR |
+| ACA-E1 | Uma das notas nula; demais argumentos válidos | `NullPointerException` |
+| ACA-E2 | Frequência nula; notas válidas | `NullPointerException` |
+| ACA-E3 | Uma das notas < 0 ou > 10; demais argumentos válidos | `IllegalArgumentException` |
+| ACA-E4 | Uma das notas NaN, +infinito ou −infinito; demais argumentos válidos | `IllegalArgumentException` |
+| ACA-E5 | Frequência < 0 ou > 100; notas válidas | `IllegalArgumentException` |
 
-Apenas as combinações de frequência e média e de frequência, notas e média influenciam as situações acadêmicas apresentadas. APRN e REC são as situações afetadas pelos três critérios: frequência, notas e média. Com frequência >= 75 e média >= 5 e < 7, caso alguma nota das unidades seja abaixo de 3 o aluno está em REC; caso todas sejam >= 3, o aluno está em APRN.
+Todas as condições usam os valores arredondados. A condição sobre as notas só decide o resultado em ACA-07 e ACA-08; em ACA-09, uma nota abaixo de 3 compensada pelas demais não impede APR.
 
 ### Análise caixa-branca do grupo
 
@@ -67,4 +82,14 @@ Apenas as combinações de frequência e média e de frequência, notas e média
 
 | Método ou trecho | Decisão, condição ou caminho | Obrigação de cobertura |
 |---|---|---|
-| PENDENTE | PENDENTE | PENDENTE |
+| `consolidarParcialmente`, frequência nula | `Objects.requireNonNull(frequencia)` é a primeira verificação do método e lança `NullPointerException`. Como a frequência é verificada antes das notas, uma frequência nula dispara essa exceção mesmo que alguma nota também seja inválida. | Frequência nula (exceção) e não nula (segue para a validação do domínio). |
+| `consolidarParcialmente`, domínio da frequência | `frequencia < 0 \|\| frequencia > 100` lança `IllegalArgumentException`. Por curto-circuito, `frequencia > 100` só é avaliada quando a frequência não é negativa. A validação ocorre antes de qualquer nota ser examinada, então uma frequência fora do domínio dispara `IllegalArgumentException` mesmo com nota nula. | Só a primeira condição verdadeira (frequência negativa), só a segunda verdadeira (acima de 100) e ambas falsas (segue para as notas), incluindo os extremos válidos 0 e 100. |
+| `arredondarNota`, nota nula | `Objects.requireNonNull(nota)` lança `NullPointerException`. O método é chamado em sequência para `nota1`, `nota2` e `nota3`; a primeira nota inválida na ordem interrompe o método. | Nota nula e não nula em cada uma das três posições (`nota1`, `nota2`, `nota3`), com as notas anteriores válidas. |
+| `arredondarNota`, domínio da nota | `!Float.isFinite(nota) \|\| nota < 0 \|\| nota > 10` lança `IllegalArgumentException`. Por curto-circuito, `nota < 0` só é avaliada para notas finitas e `nota > 10` só para notas finitas e não negativas; NaN e infinitos disparam já na primeira condição. A verificação ocorre antes do arredondamento, então uma nota como 10,04 é rejeitada mesmo que arredondasse para 10,0. | Cada condição verdadeira sozinha (não finita: NaN, +infinito e −infinito; negativa; acima de 10) e todas falsas (nota válida, incluindo 0 e 10), em cada uma das três posições. |
+| `arredondarNota`, arredondamento | Caminho sem decisão: a nota é convertida com `new BigDecimal(nota.toString())` e arredondada para uma casa com `HALF_UP`. Partir do texto do `Float` evita que a representação binária desloque valores com segunda casa decimal 5. | Notas com segunda casa decimal abaixo de 5 e igual a 5, em especial em torno de 3 (condição da menor nota). |
+| `consolidarParcialmente`, cálculo da média | Caminho sem decisão: a média é a soma das três notas já arredondadas dividida por 3, com uma casa e `HALF_UP`. | Somas de notas arredondadas que levam a média logo abaixo e exatamente sobre 3, 5 e 7 após o arredondamento. |
+| `consolidarParcialmente`, média abaixo de 3 | `media < 3` é a primeira decisão de classificação. Quando verdadeira, a frequência é examinada pelo operador ternário; quando falsa, segue para a verificação da frequência mínima. | Verdadeiro (média < 3) e falso (média ≥ 3, incluindo exatamente 3,0). |
+| `consolidarParcialmente`, ternário REMF/REP | Avaliado só com média < 3: `frequencia < 75 ? REMF : REP`. | Os dois resultados: frequência < 75 (REMF) e ≥ 75 (REP), incluindo 74 e 75. |
+| `consolidarParcialmente`, frequência mínima | Avaliada só com média ≥ 3: `frequencia < 75` retorna REPF, qualquer que seja a média (inclusive ≥ 7) e as notas. | Verdadeiro (REPF, incluindo média ≥ 7) e falso (segue para a média de aprovação), incluindo 74 e 75. |
+| `consolidarParcialmente`, média de aprovação | Avaliada só com média ≥ 3 e frequência ≥ 75: `media >= 7` retorna APR sem examinar a menor nota. | Verdadeiro (APR, incluindo um caso com alguma nota < 3) e falso (segue para a decisão de APRN), incluindo 6,9 e 7,0. |
+| `consolidarParcialmente`, aprovação por notas | Avaliada só com 3 ≤ média < 7 e frequência ≥ 75: `media >= 5 && menorNota >= 3` retorna APRN; caso contrário, o método retorna REC. Por curto-circuito, a menor nota só é avaliada quando a média é ≥ 5. | Decisão verdadeira (APRN) e, para cada condição, um caso em que só ela a torna falsa: média < 5 (REC, sem avaliar a menor nota) e média ≥ 5 com menor nota < 3 (REC). Incluir as fronteiras 4,9/5,0 da média e 2,9/3,0 da menor nota. |

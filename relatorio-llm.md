@@ -79,6 +79,59 @@ O processo de elaboração das análises, incluindo a revisão feita com apoio d
 | academico-sem-especificacao | [comando] | [resultado] | [registro](evidencias/academico-sem-especificacao/registro.md) |
 | academico-sem-analise | [comando] | [resultado] | [registro](evidencias/academico-sem-analise/registro.md) |
 
+### Erros nas suítes geradas e ajustes
+
+Em 07/12/2026, o grupo transcreveu as 12 respostas para as classes dos perfis. Comparamos cada suíte, linha a linha e ignorando espaços, com `resposta.txt` da tentativa aceita. A transcrição é fiel: as únicas diferenças são o nome da classe nas 12 suítes e o pacote em `academico-sem-codigo`. Seguindo a orientação do docente, primeiro registramos os erros encontrados e depois os corrigimos para que os testes rodassem.
+
+**Política aplicada às 12 suítes.**
+- O código de produção não foi alterado e nenhum teste foi excluído.
+- Erros de compilação e de integração receberam a menor alteração possível.
+- Testes que falharam foram conferidos com a especificação. Quando o erro estava no oráculo, o valor esperado foi corrigido pela especificação, e não pelo valor que o código devolve.
+- Cada alteração está marcada na suíte com um comentário `// AJUSTE` e detalhada no `registro.md` do perfil. A resposta original continua em `evidencias/<perfil>/tentativas/NNN/resposta.txt`.
+
+**Observação sobre a compilação.** Na primeira execução, o Maven informou `BUILD SUCCESS` mesmo com erros nas suítes. As classes em `target/` tinham sido compiladas pelo editor (compilador Eclipse da extensão Java), que gera classes com "Unresolved compilation problem" em vez de falhar, e o Maven as considerou atualizadas. Apagamos `target/classes`, `target/test-classes` e `target/maven-status` e recompilamos com o `javac` do JDK 21.0.10 usado pelo Maven Wrapper. Os erros abaixo são os desse `javac`.
+
+**Erros encontrados (situação antes dos ajustes).**
+
+| Perfil | Tipo | Método ou local | Erro | Ajuste |
+|---|---|---|---|---|
+| todos | Integração | declaração da classe | A IA nomeou a classe `CalculadoraCustoLocacaoTest`, `MaoTest` ou `ConsolidacaoParcialTest` | Renomeada para a classe do perfil (`SuiteCompleta`, `SuiteSemCodigo`, `SuiteSemEspecificacao`, `SuiteSemAnalise`) |
+| academico-sem-codigo | Integração | `package` | `br.com.academico.test` | `br.com.academico` |
+| academico-sem-especificacao | Compilação (sintaxe) | 4 nomes de método | `>=` dentro do identificador (por exemplo `mediaEntre5E7ComTodasNotas>=3DeveRetornarAPRN`) | `>=` → `MaiorIgual` |
+| academico-sem-codigo | Compilação | `bordaFrequenciaSetentaECinco` | `SituacaoAcademica.RECN` não existe; a IA comentou "intentional fail to verify test logic" | `APRN`, valor da especificação para notas 5; 5; 5 e frequência 75 (`ACA-08`) |
+| aluguel-completa | Compilação | `verificaEscalaDoResultado` | `BigDecimal.roundingMode()` não existe | Asserção removida; permanece `assertEquals(2, total.scale())` |
+| poquer-completa | Compilação | `doisPares`, `cartaAlta`, `passagemReiAsNaoSequencia` | `ValorCarta.SES`, `J`, `QUEEN`, `KING` não existem; a própria IA reatribuía a variável com os nomes corretos na linha seguinte | Trocados pelos nomes que a IA usou na reatribuição (`SETE`, `VALETE`, `DAMA`, `REI`) |
+| poquer-sem-codigo | Compilação | `naoSequenciaQuebraReiAs`, `umPar` | `ValorCarta.J`, `Q`, `K` e `SETA` não existem | `VALETE`, `DAMA`, `REI` e `SETE` |
+| poquer-completa | Erro de execução | `elementoNuloEmValores`, `elementoNuloEmNaipes` | `List.of(..., null, ...)` lança `NullPointerException` ao montar a lista, fora do `assertThrows` | `Arrays.asList` |
+| poquer-sem-analise | Erro de execução | `elementoNulo` | Mesmo problema de `List.of` com `null` | `java.util.Arrays.asList` |
+| aluguel-completa | Oráculo | `fidelidadePrataSemDireitoPorDiariasInsuficientes` | Esperado 342,00; a IA usou 360 como bruto de 6 diárias ECONOMICO | 684,00 (720 − 5%) |
+| aluguel-completa | Oráculo | `seguroCompleto` | Esperado 675,00; desconto por duração omitido | 648,00 (540 − 5% + 135) |
+| aluguel-sem-codigo | Oráculo | `ouroQuatroDiariasNaoRecebeFidelidade` | Esperado 720,00; a IA pôs 4 diárias na faixa de 0% | 684,00 (3–6 diárias → 5%) |
+| aluguel-sem-especificacao | Oráculo | `fidelidadePrataComDireito` | Esperado 717,20; erro aritmético (5% de 756 calculado como 38,80) | 718,20 |
+| aluguel-sem-analise | Oráculo | `semCustoQuandoDentroDaFranquia` | Esperado 360,00; desconto por duração omitido | 342,00 |
+| aluguel-sem-analise | Oráculo | `tarifa1_50AcimaDe300KmExcedente` | Esperado 1.080,00; desconto por duração omitido | 1.056,00 (456 + 600) |
+| academico-completa | Oráculo | `arredondamentoDeNotaAproximaFronteiraDeTres` | Esperado `APRN` para 2,95; 5; 5; a média 4,3 é ignorada | `REC` (`ACA-06`) |
+| academico-sem-analise | Oráculo | `tabelaDecisao`, linha `"5.5,80,REC"` | O método usa a mesma nota três vezes, então não existe "nota < 3"; o resultado é `APRN` | `APRN`. A linha passa a repetir a anterior, e a regra de nota < 3 fica sem cobertura nessa tabela |
+
+**Resumo por perfil.**
+
+| Perfil | Ajustes (incl. nome da classe) | De compilação ou integração | De oráculo | Testes no Surefire após os ajustes | Falhas / erros |
+|---|---|---|---|---|---|
+| aluguel-completa | 4 | 2 | 2 | 31 | 0 / 0 |
+| aluguel-sem-codigo | 2 | 1 | 1 | 27 | 0 / 0 |
+| aluguel-sem-especificacao | 2 | 1 | 1 | 26 | 0 / 0 |
+| aluguel-sem-analise | 3 | 1 | 2 | 25 | 0 / 0 |
+| poquer-completa | 6 | 6 | 0 | 22 | 0 / 0 |
+| poquer-sem-codigo | 3 | 3 | 0 | 21 | 0 / 0 |
+| poquer-sem-especificacao | 1 | 1 | 0 | 20 | 0 / 0 |
+| poquer-sem-analise | 2 | 2 | 0 | 15 | 0 / 0 |
+| academico-completa | 2 | 1 | 1 | 16 | 0 / 0 |
+| academico-sem-codigo | 3 | 3 | 0 | 18 | 0 / 0 |
+| academico-sem-especificacao | 2 | 2 | 0 | 18 | 0 / 0 |
+| academico-sem-analise | 2 | 1 | 1 | 24 | 0 / 0 |
+
+Em `academico-sem-analise`, o Surefire conta 24 execuções porque o teste parametrizado `tabelaDecisao` gera uma execução por linha. A tabela da seção de reprodução conta 10 métodos `@Test`. Nas quatro suítes de aluguel, cinco dos seis oráculos errados vêm da omissão do desconto por duração ou de erro na faixa de diárias. O sexto é um erro aritmético. As condições com o bloco **Especificação** também erraram (`aluguel-completa`, `aluguel-sem-codigo`), então o erro é de cálculo da IA e não de falta de informação. Esses casos são retomados na discussão.
+
 ## Métricas por perfil
 
 Em testes executados, registrem o total do Surefire e informem falhas, erros e ignorados nas colunas próprias. Em exclusões, contem os testes removidos antes da execução. Para linhas e ramos, usem o contador da classe principal no XML JaCoCo. Para mutação, contem apenas `KILLED` como mortos e incluam todos os mutantes reportados no denominador. Em outros estados, discriminem os nomes e as contagens.
@@ -198,6 +251,8 @@ Em 24/11/2026, o docente autorizou o uso de IA em todas as etapas da atividade, 
 | 01/12/2026 | Congelamento do plano | Aprovou as análises e pediu o congelamento | Executou `python scripts/gerar_testes_llm.py preparar` e `verificar`, criando `plano-llm/` com os 12 prompts, a cópia das análises e o manifesto (parâmetros: `openai/gpt-oss-120b`, temperatura 0, `max_completion_tokens` 8.192, esforço de raciocínio baixo). O congelamento é o commit de `plano-llm/` feito pelo grupo | [manifesto](plano-llm/manifesto.json) |
 | 01/12/2026 | Registro dos incidentes da geração | Executou a geração oficial e as retomadas, e pediu o registro das falhas | Analisou `evidencias/eventos.jsonl` e as respostas brutas e registrou na seção de reprodução cada tentativa recusada (HTTP 413 e 429), com horário, mensagem resumida e situação | [log da API](evidencias/eventos.jsonl) |
 | 01/12/2026 | Conclusão da geração | Retomou a geração até concluir os 12 perfis | Conferiu `evidencias/resumo.json` e `eventos.jsonl`, atualizou a tabela de incidentes e registrou tokens, motivo de término e número de testes de cada resposta | [log da API](evidencias/eventos.jsonl) |
+| 07/12/2026 | Transcrição das suítes | Transcreveu as 12 respostas para as classes dos perfis | Comparou cada suíte com a resposta bruta da tentativa aceita e confirmou que a transcrição é fiel, exceto pelo nome da classe e por um pacote | `src/test/java/`; `evidencias/<perfil>/tentativas/` |
+| 07/12/2026 | Registro e correção dos erros | Informou a orientação do docente de registrar os erros e depois corrigi-los, e pediu as duas coisas | Identificou que o Maven usava classes compiladas pelo editor e recompilou com o `javac`. Listou os erros de compilação, integração e oráculo, conferiu cada falha com a especificação e registrou tudo na seção [Erros nas suítes geradas e ajustes](#erros-nas-suítes-geradas-e-ajustes) e nos 12 `registro.md`. Depois aplicou os ajustes mínimos (marcados com `// AJUSTE`), sem alterar o código de produção nem excluir testes, e confirmou que os 12 perfis executam sem falhas | `evidencias/<perfil>/registro.md`; `src/test/java/` |
 
 ### Implicações para a interpretação dos resultados
 

@@ -66,18 +66,18 @@ O processo de elaboração das análises, incluindo a revisão feita com apoio d
 
 | Perfil | Comando executado | Resultado da execução e justificativa, se necessário | Registro |
 |---|---|---|---|
-| aluguel-completa | [comando] | [resultado] | [registro](evidencias/aluguel-completa/registro.md) |
-| aluguel-sem-codigo | [comando] | [resultado] | [registro](evidencias/aluguel-sem-codigo/registro.md) |
-| aluguel-sem-especificacao | [comando] | [resultado] | [registro](evidencias/aluguel-sem-especificacao/registro.md) |
-| aluguel-sem-analise | [comando] | [resultado] | [registro](evidencias/aluguel-sem-analise/registro.md) |
-| poquer-completa | [comando] | [resultado] | [registro](evidencias/poquer-completa/registro.md) |
-| poquer-sem-codigo | [comando] | [resultado] | [registro](evidencias/poquer-sem-codigo/registro.md) |
-| poquer-sem-especificacao | [comando] | [resultado] | [registro](evidencias/poquer-sem-especificacao/registro.md) |
-| poquer-sem-analise | [comando] | [resultado] | [registro](evidencias/poquer-sem-analise/registro.md) |
-| academico-completa | [comando] | [resultado] | [registro](evidencias/academico-completa/registro.md) |
-| academico-sem-codigo | [comando] | [resultado] | [registro](evidencias/academico-sem-codigo/registro.md) |
-| academico-sem-especificacao | [comando] | [resultado] | [registro](evidencias/academico-sem-especificacao/registro.md) |
-| academico-sem-analise | [comando] | [resultado] | [registro](evidencias/academico-sem-analise/registro.md) |
+| aluguel-completa | `./mvnw -Paluguel-completa,medir,tsdetect -Dpython.executable=python verify` | BUILD SUCCESS: 31 testes, 0 falhas, 0 erros; JaCoCo, PIT e tsDetect gerados | [registro](evidencias/aluguel-completa/registro.md) |
+| aluguel-sem-codigo | `./mvnw -Paluguel-sem-codigo,medir,tsdetect -Dpython.executable=python verify` | BUILD SUCCESS: 27 testes, 0 falhas, 0 erros; JaCoCo, PIT e tsDetect gerados (após colocar os grupos `@Nested` na classe principal) | [registro](evidencias/aluguel-sem-codigo/registro.md) |
+| aluguel-sem-especificacao | `./mvnw -Paluguel-sem-especificacao,medir,tsdetect -Dpython.executable=python verify` | BUILD SUCCESS: 26 testes, 0 falhas, 0 erros; JaCoCo, PIT e tsDetect gerados (após colocar os grupos `@Nested` na classe principal) | [registro](evidencias/aluguel-sem-especificacao/registro.md) |
+| aluguel-sem-analise | `./mvnw -Paluguel-sem-analise,medir,tsdetect -Dpython.executable=python verify` | BUILD SUCCESS: 25 testes, 0 falhas, 0 erros; JaCoCo, PIT e tsDetect gerados (após colocar os grupos `@Nested` na classe principal) | [registro](evidencias/aluguel-sem-analise/registro.md) |
+| poquer-completa | `./mvnw -Ppoquer-completa,medir,tsdetect -Dpython.executable=python verify` | BUILD SUCCESS: 22 testes, 0 falhas, 0 erros; JaCoCo, PIT e tsDetect gerados (após colocar os grupos `@Nested` na classe principal) | [registro](evidencias/poquer-completa/registro.md) |
+| poquer-sem-codigo | `./mvnw -Ppoquer-sem-codigo,medir,tsdetect -Dpython.executable=python verify` | BUILD SUCCESS: 21 testes, 0 falhas, 0 erros; JaCoCo, PIT e tsDetect gerados (após colocar os grupos `@Nested` na classe principal) | [registro](evidencias/poquer-sem-codigo/registro.md) |
+| poquer-sem-especificacao | `./mvnw -Ppoquer-sem-especificacao,medir,tsdetect -Dpython.executable=python verify` | BUILD SUCCESS: 20 testes, 0 falhas, 0 erros; JaCoCo, PIT e tsDetect gerados (após colocar os grupos `@Nested` na classe principal) | [registro](evidencias/poquer-sem-especificacao/registro.md) |
+| poquer-sem-analise | `./mvnw -Ppoquer-sem-analise,medir,tsdetect -Dpython.executable=python verify` | BUILD SUCCESS: 15 testes, 0 falhas, 0 erros; JaCoCo, PIT e tsDetect gerados (após colocar os grupos `@Nested` na classe principal) | [registro](evidencias/poquer-sem-analise/registro.md) |
+| academico-completa | `./mvnw -Pacademico-completa,medir,tsdetect -Dpython.executable=python verify` | BUILD SUCCESS: 16 testes, 0 falhas, 0 erros; JaCoCo, PIT e tsDetect gerados (após colocar os grupos `@Nested` na classe principal) | [registro](evidencias/academico-completa/registro.md) |
+| academico-sem-codigo | `./mvnw -Pacademico-sem-codigo,medir,tsdetect -Dpython.executable=python verify` | BUILD SUCCESS: 18 testes, 0 falhas, 0 erros; JaCoCo, PIT e tsDetect gerados (após colocar os grupos `@Nested` na classe principal) | [registro](evidencias/academico-sem-codigo/registro.md) |
+| academico-sem-especificacao | `./mvnw -Pacademico-sem-especificacao,medir,tsdetect -Dpython.executable=python verify` | BUILD SUCCESS: 18 testes, 0 falhas, 0 erros; JaCoCo, PIT e tsDetect gerados (após colocar os grupos `@Nested` na classe principal) | [registro](evidencias/academico-sem-especificacao/registro.md) |
+| academico-sem-analise | `./mvnw -Pacademico-sem-analise,medir,tsdetect -Dpython.executable=python verify` | BUILD SUCCESS: 24 testes, 0 falhas, 0 erros; JaCoCo, PIT e tsDetect gerados (após colocar os grupos `@Nested` na classe principal) | [registro](evidencias/academico-sem-analise/registro.md) |
 
 ### Erros nas suítes geradas e ajustes
 
@@ -103,6 +103,7 @@ Em 07/12/2026, o grupo transcreveu as 12 respostas para as classes dos perfis. C
 | poquer-completa | Compilação | `doisPares`, `cartaAlta`, `passagemReiAsNaoSequencia` | `ValorCarta.SES`, `J`, `QUEEN`, `KING` não existem; a própria IA reatribuía a variável com os nomes corretos na linha seguinte | Trocados pelos nomes que a IA usou na reatribuição (`SETE`, `VALETE`, `DAMA`, `REI`) |
 | poquer-sem-codigo | Compilação | `naoSequenciaQuebraReiAs`, `umPar` | `ValorCarta.J`, `Q`, `K` e `SETA` não existem | `VALETE`, `DAMA`, `REI` e `SETE` |
 | poquer-completa | Erro de execução | `elementoNuloEmValores`, `elementoNuloEmNaipes` | `List.of(..., null, ...)` lança `NullPointerException` ao montar a lista, fora do `assertThrows` | `Arrays.asList` |
+| 11 perfis (todos exceto aluguel-completa) | Integração com o tsDetect | classes internas `@Nested` | O tsDetect não reconhece testes em classes `@Nested`, e a medição de smells falhava | Grupos colocados na classe principal, com orientação do docente (ver [Test smells por perfil](#test-smells-por-perfil)) |
 | poquer-sem-analise | Erro de execução | `elementoNulo` | Mesmo problema de `List.of` com `null` | `java.util.Arrays.asList` |
 | aluguel-completa | Oráculo | `fidelidadePrataSemDireitoPorDiariasInsuficientes` | Esperado 342,00; a IA usou 360 como bruto de 6 diárias ECONOMICO | 684,00 (720 − 5%) |
 | aluguel-completa | Oráculo | `seguroCompleto` | Esperado 675,00; desconto por duração omitido | 648,00 (540 − 5% + 135) |
@@ -115,20 +116,20 @@ Em 07/12/2026, o grupo transcreveu as 12 respostas para as classes dos perfis. C
 
 **Resumo por perfil.**
 
-| Perfil | Ajustes (incl. nome da classe) | De compilação ou integração | De oráculo | Testes no Surefire após os ajustes | Falhas / erros |
+| Perfil | Ajustes (incl. nome da classe e `@Nested`) | De compilação ou integração | De oráculo | Testes no Surefire após os ajustes | Falhas / erros |
 |---|---|---|---|---|---|
 | aluguel-completa | 4 | 2 | 2 | 31 | 0 / 0 |
-| aluguel-sem-codigo | 2 | 1 | 1 | 27 | 0 / 0 |
-| aluguel-sem-especificacao | 2 | 1 | 1 | 26 | 0 / 0 |
-| aluguel-sem-analise | 3 | 1 | 2 | 25 | 0 / 0 |
-| poquer-completa | 6 | 6 | 0 | 22 | 0 / 0 |
-| poquer-sem-codigo | 3 | 3 | 0 | 21 | 0 / 0 |
-| poquer-sem-especificacao | 1 | 1 | 0 | 20 | 0 / 0 |
-| poquer-sem-analise | 2 | 2 | 0 | 15 | 0 / 0 |
-| academico-completa | 2 | 1 | 1 | 16 | 0 / 0 |
-| academico-sem-codigo | 3 | 3 | 0 | 18 | 0 / 0 |
-| academico-sem-especificacao | 2 | 2 | 0 | 18 | 0 / 0 |
-| academico-sem-analise | 2 | 1 | 1 | 24 | 0 / 0 |
+| aluguel-sem-codigo | 3 | 2 | 1 | 27 | 0 / 0 |
+| aluguel-sem-especificacao | 3 | 2 | 1 | 26 | 0 / 0 |
+| aluguel-sem-analise | 4 | 2 | 2 | 25 | 0 / 0 |
+| poquer-completa | 7 | 7 | 0 | 22 | 0 / 0 |
+| poquer-sem-codigo | 4 | 4 | 0 | 21 | 0 / 0 |
+| poquer-sem-especificacao | 2 | 2 | 0 | 20 | 0 / 0 |
+| poquer-sem-analise | 3 | 3 | 0 | 15 | 0 / 0 |
+| academico-completa | 3 | 2 | 1 | 16 | 0 / 0 |
+| academico-sem-codigo | 4 | 4 | 0 | 18 | 0 / 0 |
+| academico-sem-especificacao | 3 | 3 | 0 | 18 | 0 / 0 |
+| academico-sem-analise | 3 | 2 | 1 | 24 | 0 / 0 |
 
 Em `academico-sem-analise`, o Surefire conta 24 execuções porque o teste parametrizado `tabelaDecisao` gera uma execução por linha. A tabela da seção de reprodução conta 10 métodos `@Test`. Nas quatro suítes de aluguel, cinco dos seis oráculos errados vêm da omissão do desconto por duração ou de erro na faixa de diárias. O sexto é um erro aritmético. As condições com o bloco **Especificação** também erraram (`aluguel-completa`, `aluguel-sem-codigo`), então o erro é de cálculo da IA e não de falta de informação. Esses casos são retomados na discussão.
 
@@ -138,37 +139,39 @@ Em testes executados, registrem o total do Surefire e informem falhas, erros e i
 
 | Perfil | Testes no Surefire | Falhas | Erros | Ignorados | Exclusões | Linhas cobertas/total | Ramos cobertos/total | KILLED/total | SURVIVED | NO_COVERAGE | TIMED_OUT | Outros estados |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| aluguel-completa | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| aluguel-sem-codigo | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| aluguel-sem-especificacao | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| aluguel-sem-analise | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| poquer-completa | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| poquer-sem-codigo | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| poquer-sem-especificacao | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| poquer-sem-analise | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| academico-completa | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| academico-sem-codigo | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| academico-sem-especificacao | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
-| academico-sem-analise | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] | [valor] |
+| aluguel-completa | 31 | 0 | 0 | 0 | 0 | 54/54 | 48/48 | 36/40 | 4 | 0 | 0 | nenhum |
+| aluguel-sem-codigo | 27 | 0 | 0 | 0 | 0 | 54/54 | 47/48 | 36/40 | 4 | 0 | 0 | nenhum |
+| aluguel-sem-especificacao | 26 | 0 | 0 | 0 | 0 | 54/54 | 45/48 | 35/40 | 5 | 0 | 0 | nenhum |
+| aluguel-sem-analise | 25 | 0 | 0 | 0 | 0 | 54/54 | 45/48 | 36/40 | 4 | 0 | 0 | nenhum |
+| poquer-completa | 22 | 0 | 0 | 0 | 0 | 45/45 | 46/46 | 36/36 | 0 | 0 | 0 | nenhum |
+| poquer-sem-codigo | 21 | 0 | 0 | 0 | 0 | 45/45 | 46/46 | 36/36 | 0 | 0 | 0 | nenhum |
+| poquer-sem-especificacao | 20 | 0 | 0 | 0 | 0 | 45/45 | 46/46 | 36/36 | 0 | 0 | 0 | nenhum |
+| poquer-sem-analise | 15 | 0 | 0 | 0 | 0 | 45/45 | 45/46 | 35/36 | 1 | 0 | 0 | nenhum |
+| academico-completa | 16 | 0 | 0 | 0 | 0 | 22/23 | 22/22 | 25/27 | 2 | 0 | 0 | nenhum |
+| academico-sem-codigo | 18 | 0 | 0 | 0 | 0 | 22/23 | 22/22 | 22/27 | 5 | 0 | 0 | nenhum |
+| academico-sem-especificacao | 18 | 0 | 0 | 0 | 0 | 22/23 | 22/22 | 23/27 | 4 | 0 | 0 | nenhum |
+| academico-sem-analise | 24 | 0 | 0 | 0 | 0 | 22/23 | 21/22 | 17/27 | 10 | 0 | 0 | nenhum |
 
 ## Test smells por perfil
 
 Usem o `summary.json` do tsDetect para registrar os métodos reconhecidos e as contagens. Listem os tipos com ocorrência positiva e indiquem a evidência. Se a medição estiver indisponível, usem `ND` e expliquem o motivo.
 
+Na primeira medição, o tsDetect não reconheceu os testes de 11 suítes, porque a LLM os agrupou em classes internas `@Nested` e o detector analisa só os métodos da classe de topo. Por isso a medição terminou com erro (`NumberOfMethods = 0`; em `poquer-sem-codigo`, 8 dos 21 métodos). Com a orientação do docente, colocamos os grupos na classe principal, registramos o ajuste e medimos tudo de novo. Os métodos, os oráculos e a ordem não mudaram: em cada grupo, saíram só a anotação `@Nested`, a declaração da classe interna e a chave de fechamento, e um comentário `// AJUSTE` guarda o nome do grupo. Testes no Surefire, linhas, ramos e mutantes ficaram idênticos aos da primeira medição nos 12 perfis, o que confirma que o ajuste não alterou o comportamento das suítes. As contagens abaixo são das suítes já ajustadas.
+
 | Perfil | Métodos reconhecidos | Total de ocorrências | Tipos e contagens | Evidência ou justificativa de ND |
 |---|---|---|---|---|
-| aluguel-completa | [valor] | [valor] | [tipos e contagens] | [link ou motivo] |
-| aluguel-sem-codigo | [valor] | [valor] | [tipos e contagens] | [link ou motivo] |
-| aluguel-sem-especificacao | [valor] | [valor] | [tipos e contagens] | [link ou motivo] |
-| aluguel-sem-analise | [valor] | [valor] | [tipos e contagens] | [link ou motivo] |
-| poquer-completa | [valor] | [valor] | [tipos e contagens] | [link ou motivo] |
-| poquer-sem-codigo | [valor] | [valor] | [tipos e contagens] | [link ou motivo] |
-| poquer-sem-especificacao | [valor] | [valor] | [tipos e contagens] | [link ou motivo] |
-| poquer-sem-analise | [valor] | [valor] | [tipos e contagens] | [link ou motivo] |
-| academico-completa | [valor] | [valor] | [tipos e contagens] | [link ou motivo] |
-| academico-sem-codigo | [valor] | [valor] | [tipos e contagens] | [link ou motivo] |
-| academico-sem-especificacao | [valor] | [valor] | [tipos e contagens] | [link ou motivo] |
-| academico-sem-analise | [valor] | [valor] | [tipos e contagens] | [link ou motivo] |
+| aluguel-completa | 31 | 56 | Lazy Test 31, Magic Number Test 25 | [summary.json](evidencias/aluguel-completa/tsdetect/summary.json) |
+| aluguel-sem-codigo | 27 | 48 | Lazy Test 27, Magic Number Test 21 | [summary.json](evidencias/aluguel-sem-codigo/tsdetect/summary.json) |
+| aluguel-sem-especificacao | 26 | 26 | Lazy Test 26 | [summary.json](evidencias/aluguel-sem-especificacao/tsdetect/summary.json) |
+| aluguel-sem-analise | 25 | 25 | Lazy Test 25 | [summary.json](evidencias/aluguel-sem-analise/tsdetect/summary.json) |
+| poquer-completa | 22 | 16 | Assertion Roulette 1, Eager Test 1, Lazy Test 14 | [summary.json](evidencias/poquer-completa/tsdetect/summary.json) |
+| poquer-sem-codigo | 21 | 17 | Assertion Roulette 1, Eager Test 1, Lazy Test 15 | [summary.json](evidencias/poquer-sem-codigo/tsdetect/summary.json) |
+| poquer-sem-especificacao | 20 | 14 | Eager Test 1, Lazy Test 13 | [summary.json](evidencias/poquer-sem-especificacao/tsdetect/summary.json) |
+| poquer-sem-analise | 15 | 14 | Assertion Roulette 3, Lazy Test 11 | [summary.json](evidencias/poquer-sem-analise/tsdetect/summary.json) |
+| academico-completa | 16 | 34 | Assertion Roulette 8, Eager Test 4, Lazy Test 11, Magic Number Test 11 | [summary.json](evidencias/academico-completa/tsdetect/summary.json) |
+| academico-sem-codigo | 18 | 37 | Assertion Roulette 3, Eager Test 3, Lazy Test 21, Magic Number Test 10 | [summary.json](evidencias/academico-sem-codigo/tsdetect/summary.json) |
+| academico-sem-especificacao | 18 | 36 | Assertion Roulette 5, Eager Test 5, Lazy Test 26 | [summary.json](evidencias/academico-sem-especificacao/tsdetect/summary.json) |
+| academico-sem-analise | 13 | 20 | Assertion Roulette 2, Eager Test 2, Lazy Test 16 | [summary.json](evidencias/academico-sem-analise/tsdetect/summary.json) |
 
 ## Comparação entre condições
 
@@ -176,15 +179,15 @@ Calculem Completa menos cada ablação a partir das frações e arredondem apena
 
 | Funcionalidade | Comparação | Δ linhas (pp) | Δ ramos (pp) | Δ mutação (pp) | Justificativa para ND |
 |---|---|---|---|---|---|
-| aluguel | Completa − Sem código | [valor] | [valor] | [valor] | [motivo ou não se aplica] |
-| aluguel | Completa − Sem especificação | [valor] | [valor] | [valor] | [motivo ou não se aplica] |
-| aluguel | Completa − Sem análise | [valor] | [valor] | [valor] | [motivo ou não se aplica] |
-| poquer | Completa − Sem código | [valor] | [valor] | [valor] | [motivo ou não se aplica] |
-| poquer | Completa − Sem especificação | [valor] | [valor] | [valor] | [motivo ou não se aplica] |
-| poquer | Completa − Sem análise | [valor] | [valor] | [valor] | [motivo ou não se aplica] |
-| academico | Completa − Sem código | [valor] | [valor] | [valor] | [motivo ou não se aplica] |
-| academico | Completa − Sem especificação | [valor] | [valor] | [valor] | [motivo ou não se aplica] |
-| academico | Completa − Sem análise | [valor] | [valor] | [valor] | [motivo ou não se aplica] |
+| aluguel | Completa − Sem código | 0,0 | +2,1 | 0,0 | não se aplica |
+| aluguel | Completa − Sem especificação | 0,0 | +6,3 | +2,5 | não se aplica |
+| aluguel | Completa − Sem análise | 0,0 | +6,3 | 0,0 | não se aplica |
+| poquer | Completa − Sem código | 0,0 | 0,0 | 0,0 | não se aplica |
+| poquer | Completa − Sem especificação | 0,0 | 0,0 | 0,0 | não se aplica |
+| poquer | Completa − Sem análise | 0,0 | +2,2 | +2,8 | não se aplica |
+| academico | Completa − Sem código | 0,0 | 0,0 | +11,1 | não se aplica |
+| academico | Completa − Sem especificação | 0,0 | 0,0 | +7,4 | não se aplica |
+| academico | Completa − Sem análise | 0,0 | +4,5 | +29,6 | não se aplica |
 
 ## Referência externa com EvoSuite
 
@@ -198,9 +201,47 @@ Calculem Completa menos cada ablação a partir das frações e arredondem apena
 
 Para cada funcionalidade, citem IDs dos casos, métodos JUnit ou trechos das evidências. Comparem as quatro suítes lado a lado e expliquem as diferenças e o efeito da análise do grupo. Expliquem os test smells mais relevantes com exemplos das suítes. Identifiquem regras omitidas, redundâncias ou oráculos fracos quando observados e indiquem como revisariam os testes.
 
-- aluguel: [análise]
-- poquer: [análise]
-- academico: [análise]
+**Visão geral.** Nas três funcionalidades, a condição Sem análise produziu a menor suíte em métodos (25, 15 e 10 `@Test`) e foi a única que perdeu mutantes ou ramos em todas elas. A diferença Completa − Sem análise, que é a comparação principal, foi positiva em ramos nas três (+6,3 pp no aluguel, +2,2 pp no pôquer e +4,5 pp no acadêmico). Em mutação, foi positiva no pôquer (+2,8 pp) e no acadêmico (+29,6 pp) e nula no aluguel. As ablações de código e de especificação mudaram pouco, o que já esperávamos: a análise do grupo reproduz as regras da especificação e as decisões do código, então tirar um desses blocos não remove a informação do prompt. Com a cobertura de linhas no teto (100% no aluguel e no pôquer; 22/23 no acadêmico), linhas não distinguem as condições, e o score de mutação e os ramos são as métricas que discriminam.
+
+![Score de mutação por condição nas três funcionalidades](docs/graficos/mutacao-por-condicao.svg)
+
+*Figura 1 — Score de mutação (KILLED/total) por condição. A queda da condição Sem análise é pequena no aluguel e no pôquer e grande no acadêmico (63% contra 92,6% da Completa). Fonte: `evidencias/<perfil>/pit/mutations.xml`, `jacoco/jacoco.xml` e `tsdetect/summary.json`; gerado por [`docs/graficos/gerar_graficos.py`](docs/graficos/gerar_graficos.py). Os valores exatos estão nas tabelas de métricas e de test smells.*
+
+![Mutantes sobreviventes e ramos não cobertos por condição](docs/graficos/lacunas-por-condicao.svg)
+
+*Figura 2 — Lacunas de cada suíte em números absolutos. A condição Sem análise tem lacunas nas três funcionalidades; no aluguel, os 4 sobreviventes comuns às quatro condições são os limites que nenhuma suíte testou (linhas 68, 103, 110 e 114).*
+
+**O que nem a condição Completa aproveitou.** Os mutantes sobreviventes são quase todos `ConditionalsBoundary`, ou seja, troca de `<` por `<=` em um limite. Esses limites estavam escritos na análise do grupo, que foi enviada no prompt da condição Completa, e mesmo assim a LLM não gerou casos exatamente neles. Isso mostra que fornecer a análise aumenta a cobertura de regras, mas não garante que cada valor-limite vire um caso de teste.
+
+- **aluguel:** as quatro suítes cobrem 54/54 linhas, e a Completa é a única que cobre os 48 ramos. As outras perdem ramos nas condições compostas de fidelidade (linhas 83 e 87 do código: PRATA ou OURO com atraso anterior); a Sem análise e a Sem especificação perdem 3 ramos. Em mutação, as quatro ficam entre 35 e 36 de 40, com os mesmos sobreviventes:
+  - linha 68 (`numeroDiarias <= 14`): nenhuma suíte usa 14 diárias, embora a análise registre o limite "14 e 15" (`ALU-DUR-03`);
+  - linhas 110 e 114 (excedente `<= 100` e `<= 300`): nenhuma suíte usa excedente de exatamente 100 ou 300 km, embora a análise registre "100 e 101" e "300 e 301" (`ALU-KM-02`, `ALU-KM-03`);
+  - linha 103 (`quilometrosExcedentes <= 0`): consideramos esse mutante **equivalente**. Com excedente zero, trocar `<=` por `<` leva ao ramo da tarifa de R$ 0,80, que multiplica zero quilômetros e devolve o mesmo custo. Nenhum teste consegue matá-lo.
+
+  O aluguel concentrou **6 dos 8 oráculos errados** (ver [Erros nas suítes geradas e ajustes](#erros-nas-suítes-geradas-e-ajustes)). Cinco deles vêm de esquecer o desconto por duração ou de pôr o número de diárias na faixa errada, e um é erro aritmético (5% de 756 calculado como 38,80). Os erros aparecem também na Completa e na Sem código, que receberam a especificação. Logo, não falta informação no prompt: a LLM erra ao **calcular** o valor esperado quando precisa combinar vários componentes. Em smells, só a Completa e a Sem código têm `Magic Number Test` (25 e 21), por motivos diferentes. A Completa chama o método de produção dentro da própria asserção, com os argumentos numéricos literais (24 asserções no formato `assertEquals(esperado, calc.calcularCustoLocacao(CategoriaVeiculo.SUV, NivelCliente.OURO, 8, 1200, 2, ...))`). A Sem código guarda o resultado numa variável, mas escreve o esperado como número (`assertEquals(bd(684.00), total)`). A Sem especificação e a Sem análise escrevem o esperado como texto (`bd("718.20")`, `new BigDecimal("342.00")`), que o tsDetect não conta como número mágico. A diferença é de estilo de escrita e não de qualidade dos casos. Para revisar, acrescentaríamos casos com 14 e 15 diárias, excedente de 100, 101, 300 e 301 km e PRATA/OURO com atraso anterior, além de conferir à mão cada valor esperado combinado.
+
+- **poquer:** é a funcionalidade em que as condições menos se distinguem. Completa, Sem código e Sem especificação chegam a 45/45 linhas, 46/46 ramos e 36/36 mutantes. A única perda é da Sem análise: 45/46 ramos e 1 mutante sobrevivente na linha 15 (`this.valores.size() != 5 || this.naipes.size() != 5`). A suíte testa a lista de valores com tamanho errado, mas não a de naipes com tamanho errado quando a de valores está certa. Como o `||` faz curto-circuito, a segunda condição nunca é avaliada como verdadeira. Esse caso está nas obrigações de cobertura da caixa-branca do grupo (decisão composta do tamanho), e por isso a Completa o cobre e a Sem análise não. É um exemplo direto do efeito da análise. Nos smells, as quatro suítes são parecidas (14 a 17 ocorrências, quase todas `Lazy Test`); a Sem análise tem 3 `Assertion Roulette`, por exemplo `listaNula`, que agrupa duas `assertThrows` sem mensagem num `assertAll`. Nas suítes de pôquer, as falhas foram de montagem de teste e não de oráculo: constantes de enum inexistentes (`J`, `QUEEN`, `SETA`) e `List.of` com `null`. As listas com `null` faziam a exceção acontecer fora do `assertThrows`, e o teste só passaria por acaso. Para revisar, acrescentaríamos o caso de naipes com tamanho inválido e conferiríamos que cada teste de exceção chega de fato ao construtor de `Mao`.
+
+- **academico:** é onde a análise fez mais diferença. A Completa mata 25/27 mutantes e a Sem análise só 17/27 (**+29,6 pp**), com 10 sobreviventes, todos de limite:
+  - frequência 0 e 100 (linha 24);
+  - média 3 (linhas 34 e 35);
+  - frequência 75 (linha 37);
+  - média 7 (linha 40);
+  - média 5 e menor nota 3 (linha 44).
+
+  A Sem análise tem a maior contagem no Surefire (24 execuções), mas isso vem do teste parametrizado `tabelaDecisao`, que usa **a mesma nota nas três posições**. Assim, a regra "média entre 5 e 7 com alguma nota abaixo de 3 → `REC`" nunca é exercitada: a linha `"5.5,80,REC"` tinha oráculo errado e, depois de corrigida, só repete a linha anterior. É um oráculo fraco que infla o número de testes sem aumentar a detecção de defeitos. As outras três suítes deixam sobreviver só os dois mutantes da linha 52 (`nota < 0 || nota > 10`), porque não usam nota exatamente 0 ou 10, limites que estavam na análise (tabela de valores-limite do domínio da nota). A linha não coberta (22/23) é a linha 7, a declaração da classe `ConsolidacaoParcial`, cujo construtor padrão nunca é chamado porque o método é estático; nenhuma suíte poderia cobri-la sem instanciar a classe. Nos smells, a Completa tem 8 `Assertion Roulette` e 4 `Eager Test`, porque agrupa várias verificações num só método (por exemplo, `notaNulaDeveLancarNullPointerException` com três `assertThrows`, uma por nota). Isso dificulta saber qual caso falhou. A Sem análise tem menos smells (20 contra 34), mas também a pior suíte: menos smells não significa suíte melhor. Também houve um oráculo errado na Completa (`arredondamentoDeNotaAproximaFronteiraDeTres`, que esperava `APRN` com média 4,3). Na Sem código, a LLM escreveu de propósito uma constante inexistente (`RECN`, "intentional fail to verify test logic"), o que mostra que ela inclui código que não serve como teste. Para revisar, separaríamos as verificações em métodos próprios ou com mensagem, usaríamos notas diferentes na tabela parametrizada e acrescentaríamos notas 0 e 10.
+
+**Test smells em geral.** `Lazy Test` aparece em quase todos os métodos das 12 suítes, porque cada API tem um único método de produção (`calcularCustoLocacao`, `classificar`, `consolidarParcialmente`) e o tsDetect marca como "preguiçosos" os testes que chamam o mesmo método. Nesse contexto, o smell é efeito da API e não um problema real das suítes. Os smells que importam são `Assertion Roulette` e `Eager Test` no acadêmico e `Magic Number Test` no aluguel. Registramos também que a LLM organizou 11 das 12 suítes em classes `@Nested`, que o tsDetect não analisa. Precisamos colocar esses grupos na classe principal para medir os smells (ver [Test smells por perfil](#test-smells-por-perfil)). A forma como a LLM estrutura a suíte afeta diretamente quais ferramentas conseguem avaliá-la.
+
+![Test smells por suíte, empilhados por tipo](docs/graficos/smells-por-suite.svg)
+
+*Figura 3 — Ocorrências de test smells por suíte. `Magic Number Test` aparece só nas suítes Completa e Sem código do aluguel; `Assertion Roulette` e `Eager Test` concentram-se no acadêmico. Menos smells não significa suíte melhor: a Sem análise do acadêmico tem o menor total da funcionalidade e o pior score de mutação.*
+
+**O que mudaríamos no projeto de testes.**
+1. Na análise, transformar cada valor-limite numa lista explícita de casos obrigatórios, com as entradas concretas (por exemplo, "14 diárias", "excedente de 100 km"), em vez de descrevê-lo só como fronteira entre classes. Os sobreviventes mostram que a LLM ignora limites descritos de forma genérica.
+2. Revisar à mão todo valor esperado que depende de mais de uma regra (o aluguel teve 6 oráculos errados em 4 suítes).
+3. Exigir uma verificação por método ou mensagens nas asserções, para reduzir `Assertion Roulette`.
+4. Em testes parametrizados, conferir se as linhas da tabela exercitam de fato a condição que o nome promete.
 
 ## Uso de IA no desenvolvimento da atividade
 
@@ -253,6 +294,10 @@ Em 24/11/2026, o docente autorizou o uso de IA em todas as etapas da atividade, 
 | 01/12/2026 | Conclusão da geração | Retomou a geração até concluir os 12 perfis | Conferiu `evidencias/resumo.json` e `eventos.jsonl`, atualizou a tabela de incidentes e registrou tokens, motivo de término e número de testes de cada resposta | [log da API](evidencias/eventos.jsonl) |
 | 07/12/2026 | Transcrição das suítes | Transcreveu as 12 respostas para as classes dos perfis | Comparou cada suíte com a resposta bruta da tentativa aceita e confirmou que a transcrição é fiel, exceto pelo nome da classe e por um pacote | `src/test/java/`; `evidencias/<perfil>/tentativas/` |
 | 07/12/2026 | Registro e correção dos erros | Informou a orientação do docente de registrar os erros e depois corrigi-los, e pediu as duas coisas | Identificou que o Maven usava classes compiladas pelo editor e recompilou com o `javac`. Listou os erros de compilação, integração e oráculo, conferiu cada falha com a especificação e registrou tudo na seção [Erros nas suítes geradas e ajustes](#erros-nas-suítes-geradas-e-ajustes) e nos 12 `registro.md`. Depois aplicou os ajustes mínimos (marcados com `// AJUSTE`), sem alterar o código de produção nem excluir testes, e confirmou que os 12 perfis executam sem falhas | `evidencias/<perfil>/registro.md`; `src/test/java/` |
+| 07/12/2026 | Medição | Autorizou a execução da medição | Executou `-P<perfil>,medir,tsdetect verify` nos 12 perfis, com `-Dpython.executable=python` porque o Windows usado não tem o comando `python3` (o `pom.xml` não foi alterado). Apagou as classes compiladas antes de cada perfil e copiou log, Surefire, JaCoCo, PIT e tsDetect para `evidencias/<perfil>/`. Extraiu as métricas dos XML e preencheu as tabelas de execuções, métricas, test smells e comparação. Identificou que o tsDetect não reconhece testes em classes `@Nested` (11 das 12 suítes) e registrou `ND` com a justificativa, sem reestruturar as suítes | `evidencias/<perfil>/`; seções de métricas deste relatório |
+| 07/12/2026 | Classes `@Nested` e nova medição | Informou que o docente orientou colocar os testes aninhados na classe principal, registrando o ajuste | Colocou os grupos `@Nested` das 11 suítes na classe principal com um script (só a anotação, a declaração e a chave de fechamento foram removidas; cada grupo ficou identificado por um comentário `// AJUSTE`). Repetiu a medição dos 12 perfis, conferiu que testes, cobertura e mutação ficaram idênticos e preencheu a tabela de test smells | `src/test/java/`; `evidencias/<perfil>/` |
+| 08/12/2026 | Discussão | Pediu o rascunho da discussão, para revisão do grupo | Levantou dos relatórios PIT e JaCoCo os mutantes sobreviventes e os ramos não cobertos, comparou-os com os valores-limite e as obrigações de cobertura das análises do grupo e redigiu a discussão por funcionalidade, citando métodos, linhas do código e evidências | Seção [Discussão](#discussão) |
+| 08/12/2026 | Gráficos da discussão | Pediu gráficos na discussão | Escreveu o script `docs/graficos/gerar_graficos.py` (Python puro, sem dependências), que lê as evidências e gera três SVG: score de mutação por condição, lacunas (sobreviventes e ramos não cobertos) e test smells por suíte. Validou a paleta de cores para daltonismo, conferiu a renderização nos temas claro e escuro e inseriu as figuras com legenda e fonte | [docs/graficos/](docs/graficos/) |
 
 ### Implicações para a interpretação dos resultados
 

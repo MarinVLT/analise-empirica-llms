@@ -19,11 +19,11 @@
 | tsDetect | `tsdetect/test-smells.csv` e `tsdetect/summary.json` |
 
 
-PENDENTE: `execucao.log`, `surefire/`, `jacoco/`, `pit/` e `tsdetect/` ainda não foram gerados. A medição (`-Ppoquer-completa,medir,tsdetect verify`) ainda não foi executada.
+Nenhum: todos os arquivos da tabela foram gerados e copiados. Comando: `./mvnw -Ppoquer-completa,medir,tsdetect -Dpython.executable=python verify` (BUILD SUCCESS).
 
 ## Histórico de ajustes
 
-Resposta original preservada em [`tentativas/004/resposta.txt`](tentativas/004/resposta.txt). Neste perfil: 6 ajuste(s), dos quais 0 de oráculo.
+Resposta original preservada em [`tentativas/004/resposta.txt`](tentativas/004/resposta.txt). Neste perfil: 7 ajuste(s), dos quais 0 de oráculo.
 
 | Caso ou método | Situação original | Alteração ou exclusão | Motivo e regra da especificação, se aplicável |
 |---|---|---|---|
@@ -33,3 +33,4 @@ Resposta original preservada em [`tentativas/004/resposta.txt`](tentativas/004/r
 | `passagemReiAsNaoSequencia` | Primeira atribuição com `J`, `QUEEN` e `KING` (inexistentes), reatribuída pela IA com `VALETE`, `DAMA` e `REI` | Trocados por `VALETE`, `DAMA` e `REI` | Compilação: constantes inexistentes; mesmo critério acima. |
 | `ConstrutorValidacoes.elementoNuloEmValores` | Lista montada com `List.of(..., null, ...)` | `List.of` trocado por `Arrays.asList` | Integração: `List.of` lança `NullPointerException` ao montar a lista, fora do `assertThrows`, e o teste terminava com erro sem chegar ao construtor de `Mao`. Com `Arrays.asList`, o teste verifica o que a IA pretendia (`POQ-E1`). |
 | `ConstrutorValidacoes.elementoNuloEmNaipes` | Idem, na lista de naipes | `List.of` trocado por `Arrays.asList` | Integração: mesmo motivo do item anterior. |
+| Classes internas `@Nested` (2 grupos) | Testes agrupados em classes `@Nested` | Grupos colocados na classe principal: removidos a anotação, a declaração da classe interna e a chave de fechamento; o nome do grupo ficou num comentário `// AJUSTE` | Integração com o tsDetect, que não reconhece métodos em classes `@Nested` (na primeira medição, `NumberOfMethods` = 0 e a medição falhou). Feito com orientação do docente. Métodos e oráculos inalterados; testes, cobertura e mutação idênticos antes e depois. |

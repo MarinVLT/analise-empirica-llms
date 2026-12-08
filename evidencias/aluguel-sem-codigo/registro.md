@@ -19,13 +19,14 @@
 | tsDetect | `tsdetect/test-smells.csv` e `tsdetect/summary.json` |
 
 
-PENDENTE: `execucao.log`, `surefire/`, `jacoco/`, `pit/` e `tsdetect/` ainda não foram gerados. A medição (`-Paluguel-sem-codigo,medir,tsdetect verify`) ainda não foi executada.
+Nenhum: todos os arquivos da tabela foram gerados e copiados. Comando: `./mvnw -Paluguel-sem-codigo,medir,tsdetect -Dpython.executable=python verify` (BUILD SUCCESS).
 
 ## Histórico de ajustes
 
-Resposta original preservada em [`tentativas/001/resposta.txt`](tentativas/001/resposta.txt). Neste perfil: 2 ajuste(s), dos quais 1 de oráculo.
+Resposta original preservada em [`tentativas/001/resposta.txt`](tentativas/001/resposta.txt). Neste perfil: 3 ajuste(s), dos quais 1 de oráculo.
 
 | Caso ou método | Situação original | Alteração ou exclusão | Motivo e regra da especificação, se aplicável |
 |---|---|---|---|
 | Classe da suíte | `class CalculadoraCustoLocacaoTest` | `class SuiteSemCodigo` | Integração: nome da classe do perfil (`src/test/java/br/com/aluguelcarros/SuiteSemCodigo.java`). |
 | `Fidelidade.ouroQuatroDiariasNaoRecebeFidelidade` | Esperado `720.00`; o comentário da IA afirma "desconto 0% (4 dias)" | Esperado `684.00` | Oráculo: 4 diárias estão na faixa 3–6 → 5%. 4 × 180 = 720 → 684. A ausência de fidelidade OURO com 4 diárias está correta (`ALU-DUR`, `ALU-FID`). |
+| Classes internas `@Nested` (7 grupos) | Testes agrupados em classes `@Nested` | Grupos colocados na classe principal: removidos a anotação, a declaração da classe interna e a chave de fechamento; o nome do grupo ficou num comentário `// AJUSTE` | Integração com o tsDetect, que não reconhece métodos em classes `@Nested` (na primeira medição, `NumberOfMethods` = 0 e a medição falhou). Feito com orientação do docente. Métodos e oráculos inalterados; testes, cobertura e mutação idênticos antes e depois. |

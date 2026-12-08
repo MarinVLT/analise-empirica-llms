@@ -19,13 +19,14 @@
 | tsDetect | `tsdetect/test-smells.csv` e `tsdetect/summary.json` |
 
 
-PENDENTE: `execucao.log`, `surefire/`, `jacoco/`, `pit/` e `tsdetect/` ainda não foram gerados. A medição (`-Ppoquer-sem-analise,medir,tsdetect verify`) ainda não foi executada.
+Nenhum: todos os arquivos da tabela foram gerados e copiados. Comando: `./mvnw -Ppoquer-sem-analise,medir,tsdetect -Dpython.executable=python verify` (BUILD SUCCESS).
 
 ## Histórico de ajustes
 
-Resposta original preservada em [`tentativas/001/resposta.txt`](tentativas/001/resposta.txt). Neste perfil: 2 ajuste(s), dos quais 0 de oráculo.
+Resposta original preservada em [`tentativas/001/resposta.txt`](tentativas/001/resposta.txt). Neste perfil: 3 ajuste(s), dos quais 0 de oráculo.
 
 | Caso ou método | Situação original | Alteração ou exclusão | Motivo e regra da especificação, se aplicável |
 |---|---|---|---|
 | Classe da suíte | `class MaoTest` | `class SuiteSemAnalise` | Integração: nome da classe do perfil (`src/test/java/br/com/poquer/SuiteSemAnalise.java`). |
 | `ValidacaoArgumentos.elementoNulo` | Listas montadas com `List.of(..., null, ...)` | `List.of` trocado por `java.util.Arrays.asList` nas duas listas | Integração: mesmo problema de `poquer-completa`; a exceção ocorria na montagem da lista, fora do `assertThrows` (`POQ-E1`). Nome qualificado para não alterar os imports. |
+| Classes internas `@Nested` (2 grupos) | Testes agrupados em classes `@Nested` | Grupos colocados na classe principal: removidos a anotação, a declaração da classe interna e a chave de fechamento; o nome do grupo ficou num comentário `// AJUSTE` | Integração com o tsDetect, que não reconhece métodos em classes `@Nested` (na primeira medição, `NumberOfMethods` = 0 e a medição falhou). Feito com orientação do docente. Métodos e oráculos inalterados; testes, cobertura e mutação idênticos antes e depois. |

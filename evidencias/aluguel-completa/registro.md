@@ -19,7 +19,7 @@
 | tsDetect | `tsdetect/test-smells.csv` e `tsdetect/summary.json` |
 
 
-PENDENTE: `execucao.log`, `surefire/`, `jacoco/`, `pit/` e `tsdetect/` ainda não foram gerados. A medição (`-Paluguel-completa,medir,tsdetect verify`) ainda não foi executada.
+Nenhum: todos os arquivos da tabela foram gerados e copiados. Comando: `./mvnw -Paluguel-completa,medir,tsdetect -Dpython.executable=python verify` (BUILD SUCCESS).
 
 ## Histórico de ajustes
 

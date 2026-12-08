@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.com.aluguelcarros.SuiteCompleta" time="0.1" tests="31" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.com.aluguelcarros.SuiteCompleta" time="0.092" tests="31" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="21"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -15,7 +15,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="BR"/>
     <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-21.0.10\bin"/>
-    <property name="sun.java.command" value="C:\Users\maril\AppData\Local\Temp\surefire15629996325808531095\surefirebooter-20261207230148168_3.jar C:\Users\maril\AppData\Local\Temp\surefire15629996325808531095 2026-12-07T23-01-48_056-jvmRun1 surefire-20261207230148168_1tmp surefire_0-20261207230148168_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\maril\AppData\Local\Temp\surefire23369855122405112\surefirebooter-20261207235725085_3.jar C:\Users\maril\AppData\Local\Temp\surefire23369855122405112 2026-12-07T23-57-24_963-jvmRun1 surefire-20261207235725085_1tmp surefire_0-20261207235725085_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="C:\ProjetosDEV\projeto-ts\analise-empirica-llms\target\test-classes;C:\ProjetosDEV\projeto-ts\analise-empirica-llms\target\classes;C:\Users\maril\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\maril\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\maril\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\maril\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\maril\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\maril\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\maril\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\maril\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\maril\.m2\repository\org\assertj\assertj-core\3.27.6\assertj-core-3.27.6.jar;C:\Users\maril\.m2\repository\net\bytebuddy\byte-buddy\1.17.7\byte-buddy-1.17.7.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -31,7 +31,7 @@
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="python.executable" value="python"/>
-    <property name="surefire.real.class.path" value="C:\Users\maril\AppData\Local\Temp\surefire15629996325808531095\surefirebooter-20261207230148168_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\maril\AppData\Local\Temp\surefire23369855122405112\surefirebooter-20261207235725085_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="21.0.10+8-LTS-217"/>
@@ -59,35 +59,35 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="65.0"/>
   </properties>
-  <testcase name="atrasoFixoQuatroHoras" classname="br.com.aluguelcarros.SuiteCompleta" time="0.027"/>
-  <testcase name="descontoDuracaoDezPorcentoPara7Diarias" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
-  <testcase name="seguroCompleto" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
-  <testcase name="deveLancarNPEQuandoCategoriaNula" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
-  <testcase name="fidelidadePrataPerdePorAtrasoAnterior" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
+  <testcase name="atrasoFixoQuatroHoras" classname="br.com.aluguelcarros.SuiteCompleta" time="0.026"/>
+  <testcase name="descontoDuracaoDezPorcentoPara7Diarias" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
+  <testcase name="seguroCompleto" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
+  <testcase name="deveLancarNPEQuandoCategoriaNula" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
+  <testcase name="fidelidadePrataPerdePorAtrasoAnterior" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
   <testcase name="fidelidadeOuroSemDireitoPorDiariasInsuficientes" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
   <testcase name="deveLancarNPEQuandoNivelNulo" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
   <testcase name="quilometragemExcedenteFaixaUm" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
-  <testcase name="fidelidadePrataSemDireitoPorDiariasInsuficientes" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
-  <testcase name="fidelidadePrataComDireito" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
+  <testcase name="fidelidadePrataSemDireitoPorDiariasInsuficientes" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
+  <testcase name="fidelidadePrataComDireito" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
   <testcase name="seguroBasico" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
   <testcase name="atrasoPorHoraTresHoras" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
   <testcase name="deveLancarIAEQuandoQuilometrosNegativo" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
-  <testcase name="atrasoPorHoraDuasHoras" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
-  <testcase name="descontoDuracaoQuinzePorcentoPara15Diarias" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
+  <testcase name="atrasoPorHoraDuasHoras" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
+  <testcase name="descontoDuracaoQuinzePorcentoPara15Diarias" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
   <testcase name="verificaEscalaDoResultado" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
-  <testcase name="descontoDuracaoCincoPorcentoPara3Diarias" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
-  <testcase name="descontoDuracaoZeroPara2Diarias" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
+  <testcase name="descontoDuracaoCincoPorcentoPara3Diarias" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
+  <testcase name="descontoDuracaoZeroPara2Diarias" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
   <testcase name="deveLancarIAEQuandoNumeroDiariasZero" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
   <testcase name="deveLancarNPEQuandoSeguroNulo" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
-  <testcase name="fidelidadeOuroComDireito" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
-  <testcase name="quilometragemSemExcedente" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
-  <testcase name="casoComplexo" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
+  <testcase name="fidelidadeOuroComDireito" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
+  <testcase name="quilometragemSemExcedente" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
+  <testcase name="casoComplexo" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
   <testcase name="fidelidadeOuroPerdePorAtrasoAnterior" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
   <testcase name="calculaValorDiariaIntermediarioSemDescontos" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
   <testcase name="calculaValorDiariaSUVSemDescontos" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
   <testcase name="deveLancarIAEQuandoHorasAtrasoNegativo" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
-  <testcase name="calculaValorDiariaEconomicoSemDescontos" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
-  <testcase name="atrasoIsento" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
+  <testcase name="calculaValorDiariaEconomicoSemDescontos" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
+  <testcase name="atrasoIsento" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
   <testcase name="quilometragemExcedenteFaixaDois" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
-  <testcase name="quilometragemExcedenteFaixaTres" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
+  <testcase name="quilometragemExcedenteFaixaTres" classname="br.com.aluguelcarros.SuiteCompleta" time="0.0"/>
 </testsuite>

@@ -85,148 +85,139 @@ class SuiteSemCodigo {
 
     /* ---------- Classificações válidas ---------- */
 
-    @Nested
-    @DisplayName("Classificações de sequência")
-    class Sequencias {
+    // AJUSTE: grupo @Nested "Sequencias" ("Classificações de sequência") colocado na classe principal para o tsDetect (ver registro.md)
 
-        @Test
-        @DisplayName("Sequência real do mesmo naipe (10-J-Q-K-A)")
-        void sequenciaRealMesmoNaipe() {
-            List<ValorCarta> v = Arrays.asList(ValorCarta.DEZ, ValorCarta.VALETE, ValorCarta.DAMA, ValorCarta.REI,
-                    ValorCarta.AS);
-            List<Naipe> n = Arrays.asList(Naipe.OUROS, Naipe.OUROS, Naipe.OUROS, Naipe.OUROS, Naipe.OUROS);
-            Mao mao = criarMao(v, n);
-            assertEquals(ClassificacaoMao.SEQUENCIA_REAL_DO_MESMO_NAIPE, mao.classificar());
-        }
-
-        @Test
-        @DisplayName("Sequência do mesmo naipe (A-2-3-4-5)")
-        void sequenciaMesmoNaipeAsBaixo() {
-            List<ValorCarta> v = Arrays.asList(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.QUATRO,
-                    ValorCarta.CINCO);
-            List<Naipe> n = Collections.nCopies(5, Naipe.PAUS);
-            Mao mao = criarMao(v, n);
-            assertEquals(ClassificacaoMao.SEQUENCIA_DO_MESMO_NAIPE, mao.classificar());
-        }
-
-        @Test
-        @DisplayName("Sequência do mesmo naipe (9-10-J-Q-K)")
-        void sequenciaMesmoNaipeSemAs() {
-            List<ValorCarta> v = Arrays.asList(ValorCarta.NOVE, ValorCarta.DEZ, ValorCarta.VALETE, ValorCarta.DAMA,
-                    ValorCarta.REI);
-            List<Naipe> n = Collections.nCopies(5, Naipe.ESPADAS);
-            Mao mao = criarMao(v, n);
-            assertEquals(ClassificacaoMao.SEQUENCIA_DO_MESMO_NAIPE, mao.classificar());
-        }
-
-        @Test
-        @DisplayName("Sequência misturando naipes")
-        void sequenciaDiversosNaipes() {
-            List<ValorCarta> v = Arrays.asList(ValorCarta.SEIS, ValorCarta.SETE, ValorCarta.OITO, ValorCarta.NOVE,
-                    ValorCarta.DEZ);
-            List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-            Mao mao = criarMao(v, n);
-            assertEquals(ClassificacaoMao.SEQUENCIA, mao.classificar());
-        }
-
-        @Test
-        @DisplayName("Sequência alta com ás (10-J-Q-K-A) com naipes diferentes")
-        void sequenciaAltaComAsDiversosNaipes() {
-            List<ValorCarta> v = Arrays.asList(ValorCarta.AS, ValorCarta.DEZ, ValorCarta.VALETE, ValorCarta.DAMA,
-                    ValorCarta.REI);
-            List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-            Mao mao = criarMao(v, n);
-            assertEquals(ClassificacaoMao.SEQUENCIA, mao.classificar());
-        }
-
-        @Test
-        @DisplayName("Não é sequência quando há quebra rei‑ás no meio")
-        void naoSequenciaQuebraReiAs() {
-            List<ValorCarta> v = Arrays.asList(ValorCarta.VALETE, ValorCarta.DAMA, ValorCarta.REI, ValorCarta.AS, ValorCarta.DOIS); // AJUSTE: J, Q, K inexistentes (ver registro.md)
-            List<Naipe> n = Collections.nCopies(5, Naipe.COPAS);
-            Mao mao = criarMao(v, n);
-            assertEquals(ClassificacaoMao.CINCO_DO_MESMO_NAIPE, mao.classificar());
-        }
+    @Test
+    @DisplayName("Sequência real do mesmo naipe (10-J-Q-K-A)")
+    void sequenciaRealMesmoNaipe() {
+        List<ValorCarta> v = Arrays.asList(ValorCarta.DEZ, ValorCarta.VALETE, ValorCarta.DAMA, ValorCarta.REI,
+                ValorCarta.AS);
+        List<Naipe> n = Arrays.asList(Naipe.OUROS, Naipe.OUROS, Naipe.OUROS, Naipe.OUROS, Naipe.OUROS);
+        Mao mao = criarMao(v, n);
+        assertEquals(ClassificacaoMao.SEQUENCIA_REAL_DO_MESMO_NAIPE, mao.classificar());
     }
 
-    @Nested
-    @DisplayName("Classificações de combinações de valores")
-    class Combincacoes {
-
-        @Test
-        @DisplayName("Quadra")
-        void quadra() {
-            List<ValorCarta> v = Arrays.asList(ValorCarta.REI, ValorCarta.REI, ValorCarta.REI, ValorCarta.REI,
-                    ValorCarta.AS);
-            List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-            Mao mao = criarMao(v, n);
-            assertEquals(ClassificacaoMao.QUADRA, mao.classificar());
-        }
-
-        @Test
-        @DisplayName("Trinca e par")
-        void trincaEPar() {
-            List<ValorCarta> v = Arrays.asList(ValorCarta.DAMA, ValorCarta.DAMA, ValorCarta.DAMA, ValorCarta.SEIS,
-                    ValorCarta.SEIS);
-            List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.COPAS, Naipe.OUROS);
-            Mao mao = criarMao(v, n);
-            assertEquals(ClassificacaoMao.TRINCA_E_PAR, mao.classificar());
-        }
-
-        @Test
-        @DisplayName("Trinca")
-        void trinca() {
-            List<ValorCarta> v = Arrays.asList(ValorCarta.NOVE, ValorCarta.NOVE, ValorCarta.NOVE, ValorCarta.DOIS,
-                    ValorCarta.CINCO);
-            List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.COPAS, Naipe.OUROS);
-            Mao mao = criarMao(v, n);
-            assertEquals(ClassificacaoMao.TRINCA, mao.classificar());
-        }
-
-        @Test
-        @DisplayName("Dois pares")
-        void doisPares() {
-            List<ValorCarta> v = Arrays.asList(ValorCarta.TRES, ValorCarta.TRES, ValorCarta.SEIS, ValorCarta.SEIS,
-                    ValorCarta.AS);
-            List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-            Mao mao = criarMao(v, n);
-            assertEquals(ClassificacaoMao.DOIS_PARES, mao.classificar());
-        }
-
-        @Test
-        @DisplayName("Um par")
-        void umPar() {
-            List<ValorCarta> v = Arrays.asList(ValorCarta.QUATRO, ValorCarta.QUATRO, ValorCarta.SETE, ValorCarta.NOVE, // AJUSTE: SETA inexistente (ver registro.md)
-                    ValorCarta.REI);
-            List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-            Mao mao = criarMao(v, n);
-            assertEquals(ClassificacaoMao.UM_PAR, mao.classificar());
-        }
-
-        @Test
-        @DisplayName("Carta alta")
-        void cartaAlta() {
-            List<ValorCarta> v = Arrays.asList(ValorCarta.AS, ValorCarta.TRES, ValorCarta.CINCO, ValorCarta.SETE,
-                    ValorCarta.NOVE);
-            List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-            Mao mao = criarMao(v, n);
-            assertEquals(ClassificacaoMao.CARTA_ALTA, mao.classificar());
-        }
+    @Test
+    @DisplayName("Sequência do mesmo naipe (A-2-3-4-5)")
+    void sequenciaMesmoNaipeAsBaixo() {
+        List<ValorCarta> v = Arrays.asList(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.QUATRO,
+                ValorCarta.CINCO);
+        List<Naipe> n = Collections.nCopies(5, Naipe.PAUS);
+        Mao mao = criarMao(v, n);
+        assertEquals(ClassificacaoMao.SEQUENCIA_DO_MESMO_NAIPE, mao.classificar());
     }
 
-    @Nested
-    @DisplayName("Classificações de flush")
-    class Flush {
+    @Test
+    @DisplayName("Sequência do mesmo naipe (9-10-J-Q-K)")
+    void sequenciaMesmoNaipeSemAs() {
+        List<ValorCarta> v = Arrays.asList(ValorCarta.NOVE, ValorCarta.DEZ, ValorCarta.VALETE, ValorCarta.DAMA,
+                ValorCarta.REI);
+        List<Naipe> n = Collections.nCopies(5, Naipe.ESPADAS);
+        Mao mao = criarMao(v, n);
+        assertEquals(ClassificacaoMao.SEQUENCIA_DO_MESMO_NAIPE, mao.classificar());
+    }
 
-        @Test
-        @DisplayName("Cinco do mesmo naipe sem sequência")
-        void cincoMesmoNaipeSemSequencia() {
-            List<ValorCarta> v = Arrays.asList(ValorCarta.AS, ValorCarta.TRES, ValorCarta.SEIS, ValorCarta.NOVE,
-                    ValorCarta.REI);
-            List<Naipe> n = Collections.nCopies(5, Naipe.PAUS);
-            Mao mao = criarMao(v, n);
-            assertEquals(ClassificacaoMao.CINCO_DO_MESMO_NAIPE, mao.classificar());
-        }
+    @Test
+    @DisplayName("Sequência misturando naipes")
+    void sequenciaDiversosNaipes() {
+        List<ValorCarta> v = Arrays.asList(ValorCarta.SEIS, ValorCarta.SETE, ValorCarta.OITO, ValorCarta.NOVE,
+                ValorCarta.DEZ);
+        List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
+        Mao mao = criarMao(v, n);
+        assertEquals(ClassificacaoMao.SEQUENCIA, mao.classificar());
+    }
+
+    @Test
+    @DisplayName("Sequência alta com ás (10-J-Q-K-A) com naipes diferentes")
+    void sequenciaAltaComAsDiversosNaipes() {
+        List<ValorCarta> v = Arrays.asList(ValorCarta.AS, ValorCarta.DEZ, ValorCarta.VALETE, ValorCarta.DAMA,
+                ValorCarta.REI);
+        List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
+        Mao mao = criarMao(v, n);
+        assertEquals(ClassificacaoMao.SEQUENCIA, mao.classificar());
+    }
+
+    @Test
+    @DisplayName("Não é sequência quando há quebra rei‑ás no meio")
+    void naoSequenciaQuebraReiAs() {
+        List<ValorCarta> v = Arrays.asList(ValorCarta.VALETE, ValorCarta.DAMA, ValorCarta.REI, ValorCarta.AS, ValorCarta.DOIS); // AJUSTE: J, Q, K inexistentes (ver registro.md)
+        List<Naipe> n = Collections.nCopies(5, Naipe.COPAS);
+        Mao mao = criarMao(v, n);
+        assertEquals(ClassificacaoMao.CINCO_DO_MESMO_NAIPE, mao.classificar());
+    }
+
+    // AJUSTE: grupo @Nested "Combincacoes" ("Classificações de combinações de valores") colocado na classe principal para o tsDetect (ver registro.md)
+
+    @Test
+    @DisplayName("Quadra")
+    void quadra() {
+        List<ValorCarta> v = Arrays.asList(ValorCarta.REI, ValorCarta.REI, ValorCarta.REI, ValorCarta.REI,
+                ValorCarta.AS);
+        List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
+        Mao mao = criarMao(v, n);
+        assertEquals(ClassificacaoMao.QUADRA, mao.classificar());
+    }
+
+    @Test
+    @DisplayName("Trinca e par")
+    void trincaEPar() {
+        List<ValorCarta> v = Arrays.asList(ValorCarta.DAMA, ValorCarta.DAMA, ValorCarta.DAMA, ValorCarta.SEIS,
+                ValorCarta.SEIS);
+        List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.COPAS, Naipe.OUROS);
+        Mao mao = criarMao(v, n);
+        assertEquals(ClassificacaoMao.TRINCA_E_PAR, mao.classificar());
+    }
+
+    @Test
+    @DisplayName("Trinca")
+    void trinca() {
+        List<ValorCarta> v = Arrays.asList(ValorCarta.NOVE, ValorCarta.NOVE, ValorCarta.NOVE, ValorCarta.DOIS,
+                ValorCarta.CINCO);
+        List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.COPAS, Naipe.OUROS);
+        Mao mao = criarMao(v, n);
+        assertEquals(ClassificacaoMao.TRINCA, mao.classificar());
+    }
+
+    @Test
+    @DisplayName("Dois pares")
+    void doisPares() {
+        List<ValorCarta> v = Arrays.asList(ValorCarta.TRES, ValorCarta.TRES, ValorCarta.SEIS, ValorCarta.SEIS,
+                ValorCarta.AS);
+        List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
+        Mao mao = criarMao(v, n);
+        assertEquals(ClassificacaoMao.DOIS_PARES, mao.classificar());
+    }
+
+    @Test
+    @DisplayName("Um par")
+    void umPar() {
+        List<ValorCarta> v = Arrays.asList(ValorCarta.QUATRO, ValorCarta.QUATRO, ValorCarta.SETE, ValorCarta.NOVE, // AJUSTE: SETA inexistente (ver registro.md)
+                ValorCarta.REI);
+        List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
+        Mao mao = criarMao(v, n);
+        assertEquals(ClassificacaoMao.UM_PAR, mao.classificar());
+    }
+
+    @Test
+    @DisplayName("Carta alta")
+    void cartaAlta() {
+        List<ValorCarta> v = Arrays.asList(ValorCarta.AS, ValorCarta.TRES, ValorCarta.CINCO, ValorCarta.SETE,
+                ValorCarta.NOVE);
+        List<Naipe> n = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
+        Mao mao = criarMao(v, n);
+        assertEquals(ClassificacaoMao.CARTA_ALTA, mao.classificar());
+    }
+
+    // AJUSTE: grupo @Nested "Flush" ("Classificações de flush") colocado na classe principal para o tsDetect (ver registro.md)
+
+    @Test
+    @DisplayName("Cinco do mesmo naipe sem sequência")
+    void cincoMesmoNaipeSemSequencia() {
+        List<ValorCarta> v = Arrays.asList(ValorCarta.AS, ValorCarta.TRES, ValorCarta.SEIS, ValorCarta.NOVE,
+                ValorCarta.REI);
+        List<Naipe> n = Collections.nCopies(5, Naipe.PAUS);
+        Mao mao = criarMao(v, n);
+        assertEquals(ClassificacaoMao.CINCO_DO_MESMO_NAIPE, mao.classificar());
     }
 
     @Test

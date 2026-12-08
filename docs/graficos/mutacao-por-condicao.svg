@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d">
+<style>svg{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.fundo{fill:#fcfcfb}.t1{fill:#0b0b0b}.t2{fill:#52514e}.grade{stroke:#e4e3df;stroke-width:1}.eixo{stroke:#9a9993;stroke-width:1}.c0{fill:#2a78d6}.c1{fill:#eb6834}.c2{fill:#1baf7a}.c3{fill:#eda100}@media (prefers-color-scheme:dark){.fundo{fill:#1a1a19}.t1{fill:#f0efec}.t2{fill:#c3c2b7}.grade{stroke:#383835}.eixo{stroke:#6b6a64}.c0{fill:#3987e5}.c1{fill:#d95926}.c2{fill:#199e70}.c3{fill:#c98500}}</style>
+<rect class="fundo" width="760" height="400"/>
+<title id="t">Score de mutação por condição</title><desc id="d">Mutantes mortos (KILLED) sobre o total gerado pelo PIT, em %.</desc>
+<text class="t1" x="64" y="30" font-size="17" font-weight="600">Score de mutação por condição</text>
+<text class="t2" x="64" y="52" font-size="13">Mutantes mortos (KILLED) sobre o total gerado pelo PIT, em %.</text>
+<rect class="c0" x="64" y="70" width="12" height="12" rx="2"/><text class="t2" x="82" y="80" font-size="13">Completa</text><rect class="c1" x="151.6" y="70" width="12" height="12" rx="2"/><text class="t2" x="169.6" y="80" font-size="13">Sem código</text><rect class="c2" x="253.6" y="70" width="12" height="12" rx="2"/><text class="t2" x="271.6" y="80" font-size="13">Sem especificação</text><rect class="c3" x="406.0" y="70" width="12" height="12" rx="2"/><text class="t2" x="424.0" y="80" font-size="13">Sem análise</text>
+<line class="grade" x1="64" x2="736" y1="352.0" y2="352.0"/><text class="t2" x="56" y="356.0" font-size="12" text-anchor="end">0%</text>
+<line class="grade" x1="64" x2="736" y1="304.8" y2="304.8"/><text class="t2" x="56" y="308.8" font-size="12" text-anchor="end">20%</text>
+<line class="grade" x1="64" x2="736" y1="257.6" y2="257.6"/><text class="t2" x="56" y="261.6" font-size="12" text-anchor="end">40%</text>
+<line class="grade" x1="64" x2="736" y1="210.4" y2="210.4"/><text class="t2" x="56" y="214.4" font-size="12" text-anchor="end">60%</text>
+<line class="grade" x1="64" x2="736" y1="163.2" y2="163.2"/><text class="t2" x="56" y="167.2" font-size="12" text-anchor="end">80%</text>
+<line class="grade" x1="64" x2="736" y1="116.0" y2="116.0"/><text class="t2" x="56" y="120.0" font-size="12" text-anchor="end">100%</text>
+<text class="t2" x="16" y="234" font-size="12" text-anchor="middle" transform="rotate(-90 16 234)">mutantes mortos (%)</text>
+<path class="c0" d="M105.0,352.0V143.6Q105.0,139.6 109.0,139.6H135.0Q139.0,139.6 139.0,143.6V352.0Z"/>
+<text class="t1" x="122.0" y="133.6" font-size="11" text-anchor="middle">90%</text>
+<path class="c1" d="M141.0,352.0V143.6Q141.0,139.6 145.0,139.6H171.0Q175.0,139.6 175.0,143.6V352.0Z"/>
+<text class="t1" x="158.0" y="133.6" font-size="11" text-anchor="middle">90%</text>
+<path class="c2" d="M177.0,352.0V149.5Q177.0,145.5 181.0,145.5H207.0Q211.0,145.5 211.0,149.5V352.0Z"/>
+<text class="t1" x="194.0" y="139.5" font-size="11" text-anchor="middle">87,5%</text>
+<path class="c3" d="M213.0,352.0V143.6Q213.0,139.6 217.0,139.6H243.0Q247.0,139.6 247.0,143.6V352.0Z"/>
+<text class="t1" x="230.0" y="133.6" font-size="11" text-anchor="middle">90%</text>
+<text class="t1" x="176.0" y="374" font-size="13" text-anchor="middle">Aluguel</text>
+<path class="c0" d="M329.0,352.0V120.0Q329.0,116.0 333.0,116.0H359.0Q363.0,116.0 363.0,120.0V352.0Z"/>
+<text class="t1" x="346.0" y="110.0" font-size="11" text-anchor="middle">100%</text>
+<path class="c1" d="M365.0,352.0V120.0Q365.0,116.0 369.0,116.0H395.0Q399.0,116.0 399.0,120.0V352.0Z"/>
+<text class="t1" x="382.0" y="110.0" font-size="11" text-anchor="middle">100%</text>
+<path class="c2" d="M401.0,352.0V120.0Q401.0,116.0 405.0,116.0H431.0Q435.0,116.0 435.0,120.0V352.0Z"/>
+<text class="t1" x="418.0" y="110.0" font-size="11" text-anchor="middle">100%</text>
+<path class="c3" d="M437.0,352.0V126.6Q437.0,122.6 441.0,122.6H467.0Q471.0,122.6 471.0,126.6V352.0Z"/>
+<text class="t1" x="454.0" y="116.6" font-size="11" text-anchor="middle">97,2%</text>
+<text class="t1" x="400.0" y="374" font-size="13" text-anchor="middle">Pôquer</text>
+<path class="c0" d="M553.0,352.0V137.5Q553.0,133.5 557.0,133.5H583.0Q587.0,133.5 587.0,137.5V352.0Z"/>
+<text class="t1" x="570.0" y="127.5" font-size="11" text-anchor="middle">92,6%</text>
+<path class="c1" d="M589.0,352.0V163.7Q589.0,159.7 593.0,159.7H619.0Q623.0,159.7 623.0,163.7V352.0Z"/>
+<text class="t1" x="606.0" y="153.7" font-size="11" text-anchor="middle">81,5%</text>
+<path class="c2" d="M625.0,352.0V155.0Q625.0,151.0 629.0,151.0H655.0Q659.0,151.0 659.0,155.0V352.0Z"/>
+<text class="t1" x="642.0" y="145.0" font-size="11" text-anchor="middle">85,2%</text>
+<path class="c3" d="M661.0,352.0V207.4Q661.0,203.4 665.0,203.4H691.0Q695.0,203.4 695.0,207.4V352.0Z"/>
+<text class="t1" x="678.0" y="197.4" font-size="11" text-anchor="middle">63%</text>
+<text class="t1" x="624.0" y="374" font-size="13" text-anchor="middle">Acadêmico</text>
+<line class="eixo" x1="64" x2="736" y1="352" y2="352"/></svg>

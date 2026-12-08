@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" role="img" aria-labelledby="t d">
+<style>svg{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.fundo{fill:#fcfcfb}.t1{fill:#0b0b0b}.t2{fill:#52514e}.grade{stroke:#e4e3df;stroke-width:1}.eixo{stroke:#9a9993;stroke-width:1}.s0{fill:#e87ba4}.s1{fill:#008300}.s2{fill:#6250d6}.s3{fill:#e34948}@media (prefers-color-scheme:dark){.fundo{fill:#1a1a19}.t1{fill:#f0efec}.t2{fill:#c3c2b7}.grade{stroke:#383835}.eixo{stroke:#6b6a64}.s0{fill:#d55181}.s1{fill:#0ca30c}.s2{fill:#9085e9}.s3{fill:#e66767}}</style>
+<rect class="fundo" width="760" height="452"/>
+<title id="t">Test smells por suíte (tsDetect)</title><desc id="d">Ocorrências por tipo; total à direita. Lazy Test reflete a API de método único.</desc>
+<text class="t1" x="24" y="30" font-size="17" font-weight="600">Test smells por suíte (tsDetect)</text>
+<text class="t2" x="24" y="52" font-size="13">Ocorrências por tipo; total à direita. Lazy Test reflete a API de método único.</text>
+<rect class="s0" x="24" y="70" width="12" height="12" rx="2"/><text class="t2" x="42" y="80" font-size="13">Lazy Test</text><rect class="s1" x="118.8" y="70" width="12" height="12" rx="2"/><text class="t2" x="136.8" y="80" font-size="13">Magic Number Test</text><rect class="s2" x="271.2" y="70" width="12" height="12" rx="2"/><text class="t2" x="289.2" y="80" font-size="13">Assertion Roulette</text><rect class="s3" x="430.79999999999995" y="70" width="12" height="12" rx="2"/><text class="t2" x="448.79999999999995" y="80" font-size="13">Eager Test</text>
+<line class="grade" x1="206.0" x2="206.0" y1="98" y2="412"/><text class="t2" x="206.0" y="428" font-size="11" text-anchor="middle">0</text>
+<line class="grade" x1="290.3" x2="290.3" y1="98" y2="412"/><text class="t2" x="290.3" y="428" font-size="11" text-anchor="middle">10</text>
+<line class="grade" x1="374.7" x2="374.7" y1="98" y2="412"/><text class="t2" x="374.7" y="428" font-size="11" text-anchor="middle">20</text>
+<line class="grade" x1="459.0" x2="459.0" y1="98" y2="412"/><text class="t2" x="459.0" y="428" font-size="11" text-anchor="middle">30</text>
+<line class="grade" x1="543.3" x2="543.3" y1="98" y2="412"/><text class="t2" x="543.3" y="428" font-size="11" text-anchor="middle">40</text>
+<line class="grade" x1="627.7" x2="627.7" y1="98" y2="412"/><text class="t2" x="627.7" y="428" font-size="11" text-anchor="middle">50</text>
+<line class="grade" x1="712.0" x2="712.0" y1="98" y2="412"/><text class="t2" x="712.0" y="428" font-size="11" text-anchor="middle">60</text>
+<text class="t1" x="198" y="116" font-size="12" text-anchor="end">Aluguel · Completa</text>
+<rect class="s0" x="206.0" y="104" width="259.4" height="16"/>
+<path class="s1" d="M467.4,104H674.3Q678.3,104 678.3,108V116Q678.3,120 674.3,120H467.4Z"/>
+<text class="t1" x="684.3" y="116" font-size="11">56</text>
+<text class="t1" x="198" y="138" font-size="12" text-anchor="end">Aluguel · Sem código</text>
+<rect class="s0" x="206.0" y="126" width="225.7" height="16"/>
+<path class="s1" d="M433.7,126H606.8Q610.8,126 610.8,130V138Q610.8,142 606.8,142H433.7Z"/>
+<text class="t1" x="616.8" y="138" font-size="11">48</text>
+<text class="t1" x="198" y="160" font-size="12" text-anchor="end">Aluguel · Sem especificação</text>
+<path class="s0" d="M206.0,148H421.3Q425.3,148 425.3,152V160Q425.3,164 421.3,164H206.0Z"/>
+<text class="t1" x="431.3" y="160" font-size="11">26</text>
+<text class="t1" x="198" y="182" font-size="12" text-anchor="end">Aluguel · Sem análise</text>
+<path class="s0" d="M206.0,170H412.8Q416.8,170 416.8,174V182Q416.8,186 412.8,186H206.0Z"/>
+<text class="t1" x="422.8" y="182" font-size="11">25</text>
+<text class="t1" x="198" y="218" font-size="12" text-anchor="end">Pôquer · Completa</text>
+<rect class="s0" x="206.0" y="206" width="116.1" height="16"/>
+<rect class="s2" x="324.1" y="206" width="6.4" height="16"/>
+<path class="s3" d="M332.5,206H336.9Q340.9,206 340.9,210V218Q340.9,222 336.9,222H332.5Z"/>
+<text class="t1" x="346.9" y="218" font-size="11">16</text>
+<text class="t1" x="198" y="240" font-size="12" text-anchor="end">Pôquer · Sem código</text>
+<rect class="s0" x="206.0" y="228" width="124.5" height="16"/>
+<rect class="s2" x="332.5" y="228" width="6.4" height="16"/>
+<path class="s3" d="M340.9,228H345.4Q349.4,228 349.4,232V240Q349.4,244 345.4,244H340.9Z"/>
+<text class="t1" x="355.4" y="240" font-size="11">17</text>
+<text class="t1" x="198" y="262" font-size="12" text-anchor="end">Pôquer · Sem especificação</text>
+<rect class="s0" x="206.0" y="250" width="107.6" height="16"/>
+<path class="s3" d="M315.6,250H320.1Q324.1,250 324.1,254V262Q324.1,266 320.1,266H315.6Z"/>
+<text class="t1" x="330.1" y="262" font-size="11">14</text>
+<text class="t1" x="198" y="284" font-size="12" text-anchor="end">Pôquer · Sem análise</text>
+<rect class="s0" x="206.0" y="272" width="90.8" height="16"/>
+<path class="s2" d="M298.8,272H320.1Q324.1,272 324.1,276V284Q324.1,288 320.1,288H298.8Z"/>
+<text class="t1" x="330.1" y="284" font-size="11">14</text>
+<text class="t1" x="198" y="320" font-size="12" text-anchor="end">Acadêmico · Completa</text>
+<rect class="s0" x="206.0" y="308" width="90.8" height="16"/>
+<rect class="s1" x="298.8" y="308" width="90.8" height="16"/>
+<rect class="s2" x="391.5" y="308" width="65.5" height="16"/>
+<path class="s3" d="M459.0,308H488.7Q492.7,308 492.7,312V320Q492.7,324 488.7,324H459.0Z"/>
+<text class="t1" x="498.7" y="320" font-size="11">34</text>
+<text class="t1" x="198" y="342" font-size="12" text-anchor="end">Acadêmico · Sem código</text>
+<rect class="s0" x="206.0" y="330" width="175.1" height="16"/>
+<rect class="s1" x="383.1" y="330" width="82.3" height="16"/>
+<rect class="s2" x="467.4" y="330" width="23.3" height="16"/>
+<path class="s3" d="M492.7,330H514.0Q518.0,330 518.0,334V342Q518.0,346 514.0,346H492.7Z"/>
+<text class="t1" x="524.0" y="342" font-size="11">37</text>
+<text class="t1" x="198" y="364" font-size="12" text-anchor="end">Acadêmico · Sem especificação</text>
+<rect class="s0" x="206.0" y="352" width="217.3" height="16"/>
+<rect class="s2" x="425.3" y="352" width="40.2" height="16"/>
+<path class="s3" d="M467.4,352H505.6Q509.6,352 509.6,356V364Q509.6,368 505.6,368H467.4Z"/>
+<text class="t1" x="515.6" y="364" font-size="11">36</text>
+<text class="t1" x="198" y="386" font-size="12" text-anchor="end">Acadêmico · Sem análise</text>
+<rect class="s0" x="206.0" y="374" width="132.9" height="16"/>
+<rect class="s2" x="340.9" y="374" width="14.9" height="16"/>
+<path class="s3" d="M357.8,374H370.7Q374.7,374 374.7,378V386Q374.7,390 370.7,390H357.8Z"/>
+<text class="t1" x="380.7" y="386" font-size="11">20</text>
+<line class="eixo" x1="206" x2="206" y1="98" y2="412"/></svg>

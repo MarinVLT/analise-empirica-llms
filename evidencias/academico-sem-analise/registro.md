@@ -19,13 +19,14 @@
 | tsDetect | `tsdetect/test-smells.csv` e `tsdetect/summary.json` |
 
 
-PENDENTE: `execucao.log`, `surefire/`, `jacoco/`, `pit/` e `tsdetect/` ainda não foram gerados. A medição (`-Pacademico-sem-analise,medir,tsdetect verify`) ainda não foi executada.
+Nenhum: todos os arquivos da tabela foram gerados e copiados. Comando: `./mvnw -Pacademico-sem-analise,medir,tsdetect -Dpython.executable=python verify` (BUILD SUCCESS).
 
 ## Histórico de ajustes
 
-Resposta original preservada em [`tentativas/001/resposta.txt`](tentativas/001/resposta.txt). Neste perfil: 2 ajuste(s), dos quais 1 de oráculo.
+Resposta original preservada em [`tentativas/001/resposta.txt`](tentativas/001/resposta.txt). Neste perfil: 3 ajuste(s), dos quais 1 de oráculo.
 
 | Caso ou método | Situação original | Alteração ou exclusão | Motivo e regra da especificação, se aplicável |
 |---|---|---|---|
 | Classe da suíte | `class ConsolidacaoParcialTest` | `class SuiteSemAnalise` | Integração: nome da classe do perfil (`src/test/java/br/com/academico/SuiteSemAnalise.java`). |
 | `SituacaoCalculations.tabelaDecisao`, linha `"5.5,80,REC"` | Esperado `REC` para a média 5,5 com "alguma nota < 3" | Esperado `APRN` | Oráculo: o método usa a mesma nota nas três posições, então a linha testa 5,5; 5,5; 5,5, sem nota abaixo de 3, e o resultado é `APRN` (`ACA-08`). Após a correção, a linha repete a anterior (`"5.5,80,APRN"`): a regra de nota < 3 não fica coberta por essa tabela. |
+| Classes internas `@Nested` (3 grupos) | Testes agrupados em classes `@Nested` | Grupos colocados na classe principal: removidos a anotação, a declaração da classe interna e a chave de fechamento; o nome do grupo ficou num comentário `// AJUSTE` | Integração com o tsDetect, que não reconhece métodos em classes `@Nested` (na primeira medição, `NumberOfMethods` = 0 e a medição falhou). Feito com orientação do docente. Métodos e oráculos inalterados; testes, cobertura e mutação idênticos antes e depois. |

@@ -5,6 +5,7 @@ Sem dependências externas. Lê pit/mutations.xml, jacoco/jacoco.xml e
 tsdetect/summary.json de cada perfil e grava os SVG nesta pasta.
 """
 import json
+from xml.sax.saxutils import escape
 import re
 from pathlib import Path
 
@@ -29,10 +30,16 @@ def metricas(perfil):
     fim = classe[classe.rfind('</method>'):]
     ramo = re.search(r'<counter type="BRANCH" missed="(\d+)" covered="(\d+)"', fim)
     smells = json.loads((base / 'tsdetect' / 'summary.json').read_text(encoding='utf-8'))['ocorrencias']
+    linhas_sobrev = [int(re.search(r'<lineNumber>(\d+)', bloco).group(1))
+                     for bloco in re.findall(r"<mutation [^>]*status='SURVIVED'.*?</mutation>", pit, re.S)]
+    surefire = next((base / 'surefire').glob('TEST-*.xml')).read_text(encoding='utf-8')
     return {
         'mortos': estados.count('KILLED'), 'mutantes': len(estados),
         'sobreviventes': estados.count('SURVIVED'), 'ramos_perdidos': int(ramo.group(1)),
+        'ramos_total': int(ramo.group(1)) + int(ramo.group(2)),
         'smells': {s: smells.get(s, 0) for s in SMELLS},
+        'linhas_sobrev': linhas_sobrev,
+        'testes': int(re.search(r'<testsuite [^>]*?tests="(\d+)"', surefire).group(1)),
     }
 
 
@@ -190,8 +197,137 @@ def smells_empilhados(arquivo, m):
     (SAIDA / arquivo).write_text('\n'.join(svg) + '\n', encoding='utf-8')
 
 
+def num(v, casas=1):
+    return f'{v:.{casas}f}'.replace('.', ',')
+
+
+# Linhas com mutantes sobreviventes e o limite que cada uma testa (conferidos no código e nas análises).
+LIMITES = [
+    ('aluguel', 64, '6 e 7 diárias (desconto 5% → 10%)'),
+    ('aluguel', 68, '14 e 15 diárias (desconto 10% → 15%)'),
+    ('aluguel', 103, 'excedente 0 km (mutante equivalente)'),
+    ('aluguel', 110, 'excedente 100 e 101 km'),
+    ('aluguel', 114, 'excedente 300 e 301 km'),
+    ('poquer', 15, 'naipes ≠ 5 com valores = 5 (curto-circuito)'),
+    ('academico', 24, 'frequência 0 e 100'),
+    ('academico', 34, 'média 3'),
+    ('academico', 35, 'frequência 75 com média < 3'),
+    ('academico', 37, 'frequência 75'),
+    ('academico', 40, 'média 7'),
+    ('academico', 44, 'média 5 e menor nota 3'),
+    ('academico', 52, 'nota 0 e 10'),
+]
+
+
+def mapa_sobreviventes(arquivo, m):
+    """Matriz limite × condição: quantos mutantes sobreviveram em cada linha."""
+    L = 760
+    esq_txt, col0, larg_col, topo = 24, 356, 100, 128
+    passo, sep = 26, 16
+    nomes_f = dict(FUNC)
+    A = topo + len(LIMITES) * passo + 2 * sep + 60
+    titulo = 'Que limites nenhuma suíte testou'
+    sub = 'Mutantes sobreviventes por linha do código. Todos esses limites estavam na análise do grupo.'
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {L} {A}" role="img" aria-labelledby="t d">',
+           estilo(COR_COND, 'c'), f'<rect class="fundo" width="{L}" height="{A}"/>',
+           f'<title id="t">{titulo}</title><desc id="d">{sub}</desc>',
+           f'<text class="t1" x="{esq_txt}" y="30" font-size="17" font-weight="600">{titulo}</text>',
+           f'<text class="t2" x="{esq_txt}" y="52" font-size="13">{sub}</text>',
+           f'<rect class="t1" x="{esq_txt}" y="68" width="22" height="16" rx="4"/>'
+           f'<text class="fundo" x="{esq_txt + 11}" y="80" font-size="11" text-anchor="middle" font-weight="600">n</text>'
+           f'<text class="t2" x="{esq_txt + 30}" y="80" font-size="13">n mutantes sobreviveram</text>'
+           f'<text class="t2" x="{esq_txt + 220}" y="80" font-size="13">·  todos mortos</text>']
+    for ci, (_, nome) in enumerate(COND):
+        x = col0 + ci * larg_col + larg_col / 2
+        svg.append(f'<rect class="c{ci}" x="{x - 20}" y="{topo - 30}" width="40" height="4" rx="2"/>'
+                   f'<text class="t1" x="{x}" y="{topo - 12}" font-size="12" text-anchor="middle">{nome}</text>')
+    y = topo
+    func_ant = None
+    for f, linha, desc in LIMITES:
+        if f != func_ant:
+            if func_ant:
+                y += sep
+            svg.append(f'<text class="t1" x="{esq_txt}" y="{y + 12}" font-size="12" font-weight="600">{nomes_f[f]}</text>')
+            func_ant = f
+        svg.append(f'<text class="t2" x="{esq_txt + 86}" y="{y + 12}" font-size="12">L{linha}</text>'
+                   f'<text class="t1" x="{esq_txt + 122}" y="{y + 12}" font-size="12">{escape(desc)}</text>')
+        for ci, (c, _) in enumerate(COND):
+            n = m[f'{f}-{c}']['linhas_sobrev'].count(linha)
+            x = col0 + ci * larg_col + larg_col / 2
+            if n:
+                svg.append(f'<rect class="t1" x="{x - 14}" y="{y - 2}" width="28" height="18" rx="4"/>'
+                           f'<text class="fundo" x="{x}" y="{y + 11}" font-size="11" text-anchor="middle" font-weight="600">{n}</text>')
+            else:
+                svg.append(f'<text class="t2" x="{x}" y="{y + 12}" font-size="14" text-anchor="middle">·</text>')
+        y += passo
+    svg.append(f'<line class="grade" x1="{esq_txt}" x2="{L - 24}" y1="{y + 6}" y2="{y + 6}"/>')
+    tot_y = y + 28
+    svg.append(f'<text class="t1" x="{esq_txt}" y="{tot_y}" font-size="12" font-weight="600">Total de sobreviventes</text>')
+    for ci, (c, _) in enumerate(COND):
+        x = col0 + ci * larg_col + larg_col / 2
+        total = sum(m[f'{f}-{c}']['sobreviventes'] for f, _ in FUNC)
+        svg.append(f'<text class="t1" x="{x}" y="{tot_y}" font-size="13" text-anchor="middle" font-weight="600">{total}</text>')
+    svg.append('</svg>')
+    (SAIDA / arquivo).write_text('\n'.join(svg) + '\n', encoding='utf-8')
+
+
+def testes_vs_mutacao(arquivo, m):
+    """Dispersão: número de testes executados × score de mutação, uma marca por suíte."""
+    L, A = 760, 420
+    esq, dir_, topo, base = 64, 32, 124, A - 52
+    xmin, xmax, ymin, ymax = 10, 35, 60, 100
+    titulo = 'Mais testes não significa suíte melhor'
+    sub = 'Cada ponto é uma suíte: testes executados no Surefire × score de mutação.'
+    abrev = {'aluguel': 'Alu', 'poquer': 'Pôq', 'academico': 'Aca'}
+    px = lambda v: esq + (v - xmin) / (xmax - xmin) * (L - esq - dir_)
+    py = lambda v: base - (v - ymin) / (ymax - ymin) * (base - topo)
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {L} {A}" role="img" aria-labelledby="t d">',
+           estilo(COR_COND, 'c'), '<style>.anel{stroke:#fcfcfb;stroke-width:2}'
+           '@media (prefers-color-scheme:dark){.anel{stroke:#1a1a19}}</style>',
+           f'<rect class="fundo" width="{L}" height="{A}"/>',
+           f'<title id="t">{titulo}</title><desc id="d">{sub}</desc>',
+           f'<text class="t1" x="{esq}" y="30" font-size="17" font-weight="600">{titulo}</text>',
+           f'<text class="t2" x="{esq}" y="52" font-size="13">{sub}</text>',
+           legenda([n for _, n in COND], 'c', esq, 80)]
+    for v in range(ymin, ymax + 1, 10):
+        svg.append(f'<line class="grade" x1="{esq}" x2="{L - dir_}" y1="{py(v):.1f}" y2="{py(v):.1f}"/>'
+                   f'<text class="t2" x="{esq - 8}" y="{py(v) + 4:.1f}" font-size="11" text-anchor="end">{v}%</text>')
+    for v in range(xmin, xmax + 1, 5):
+        svg.append(f'<text class="t2" x="{px(v):.1f}" y="{base + 18}" font-size="11" text-anchor="middle">{v}</text>')
+    svg.append(f'<line class="eixo" x1="{esq}" x2="{L - dir_}" y1="{base}" y2="{base}"/>'
+               f'<text class="t2" x="{(esq + L - dir_) / 2}" y="{base + 40}" font-size="12" text-anchor="middle">testes executados no Surefire</text>'
+               f'<text class="t2" x="16" y="{(topo + base) / 2:.0f}" font-size="12" text-anchor="middle" '
+               f'transform="rotate(-90 16 {(topo + base) / 2:.0f})">score de mutação</text>')
+    # Deslocamentos dos rótulos para evitar sobreposição (pôquer fica empilhado em 100%).
+    desloc = {'poquer-completa': (0, -12), 'poquer-sem-codigo': (0, -12), 'poquer-sem-especificacao': (0, -12),
+              'poquer-sem-analise': (-10, 4), 'aluguel-completa': (0, -12), 'aluguel-sem-codigo': (0, -12),
+              'aluguel-sem-especificacao': (0, 20), 'aluguel-sem-analise': (0, -12),
+              'academico-completa': (10, 4), 'academico-sem-codigo': (-10, 4),
+              'academico-sem-especificacao': (-10, 4), 'academico-sem-analise': None}
+    for f, _ in FUNC:
+        for ci, (c, nome_c) in enumerate(COND):
+            d = m[f'{f}-{c}']
+            score = 100 * d['mortos'] / d['mutantes']
+            x, y = px(d['testes']), py(score)
+            svg.append(f'<circle class="c{ci} anel" cx="{x:.1f}" cy="{y:.1f}" r="6">'
+                       f'<title>{dict(FUNC)[f]} · {nome_c}: {d["testes"]} testes, {num(score)}%</title></circle>')
+            if desloc[f'{f}-{c}'] is None:  # rotulado pela anotação abaixo
+                continue
+            dx, dy = desloc[f'{f}-{c}']
+            ancora = 'middle' if dx == 0 else ('start' if dx > 0 else 'end')
+            svg.append(f'<text class="t2" x="{x + dx:.1f}" y="{y + dy:.1f}" font-size="11" text-anchor="{ancora}">{abrev[f]}</text>')
+    d = m['academico-sem-analise']
+    x, y = px(d['testes']), py(100 * d['mortos'] / d['mutantes'])
+    svg.append(f'<text class="t1" x="{x + 12:.1f}" y="{y - 4:.1f}" font-size="12">Acadêmico · Sem análise: 24 testes,</text>'
+               f'<text class="t1" x="{x + 12:.1f}" y="{y + 12:.1f}" font-size="12">o pior score de mutação (63%)</text>')
+    svg.append('</svg>')
+    (SAIDA / arquivo).write_text('\n'.join(svg) + '\n', encoding='utf-8')
+
+
 def main():
     m = {f'{f}-{c}': metricas(f'{f}-{c}') for f, _ in FUNC for c, _ in COND}
+    mapa_sobreviventes('sobreviventes-por-limite.svg', m)
+    testes_vs_mutacao('testes-vs-mutacao.svg', m)
     pct = {f: {c: 100 * m[f'{f}-{c}']['mortos'] / m[f'{f}-{c}']['mutantes'] for c, _ in COND} for f, _ in FUNC}
     barras_agrupadas(
         'mutacao-por-condicao.svg', 'Score de mutação por condição',
